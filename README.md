@@ -1,26 +1,47 @@
-# Ohgo Agent — Next.js port of the Human-Controlled Agent Runtime landing page
+# ohgo-agent — documentation & landing site
 
-Converted from `ohgo_human_controlled_agent_runtime.html` (single-file Tailwind CDN prototype).
+Next.js site for the [ohgo](https://github.com/PizenLabs/ohgo) human-controlled
+agent runtime. The runtime is the source of truth for every behavioural claim;
+site documentation lives in `lib/docs.ts`.
 
 ## Run
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # static export (GitHub Pages base path aware)
 ```
 
 ## Structure
 
-- `app/layout.tsx` — root layout + `next/font` (VT323, JetBrains Mono, self-hosted)
+- `app/layout.tsx` — root layout, `next/font` (VT323, JetBrains Mono), theme/motion bootstrap
 - `app/globals.css` — Tailwind v4 theme tokens + pixel/scanline styles
-- `app/page.tsx` — Server Component shell (streams static markup)
-- `components/HomeClient.tsx` — workspace state orchestrator
-- `components/MascotCanvas.tsx` — hero blob (exact frame-math port, single rAF)
-- `components/MiniMascotCanvas.tsx` — header mini blob (redrawn on workspace change, CSS bob)
-- `components/mascot-scene.ts` — pure scene computation (unit-parity-tested vs original)
-- `components/InstallBox.tsx` — install/quick-start command box with clipboard copy
+- `app/page.tsx` — home route (Server Component shell)
+- `app/docs/page.tsx`, `app/info/page.tsx`, `app/information/page.tsx`, `app/about/page.tsx` — documentation routes (`InfoClient`)
+- `app/changelog/page.tsx` — release history route (`ChangelogClient`)
+- `lib/docs.ts` — **canonical documentation content**: sections, tables, command blocks
+- `lib/install.ts` — install commands copied verbatim from the upstream README
+- `lib/workspace.ts` — workspace palette and status copy
+- `lib/terminal.ts` — pure command evaluator and `$sup` answers (testable, no DOM)
+- `lib/base-path.ts` — GitHub Pages base path handling
+- `lib/clipboard.ts` — clipboard transport with fallback
+- `lib/theme.ts` — theme preference persistence
+- `components/HomeClient.tsx` — landing page orchestrator
+- `components/InfoClient.tsx` — documentation renderer (sections, bullets, tables, code)
+- `components/ChangelogClient.tsx` — changelog renderer
+- `components/InstallBox.tsx` — install/quick-start command box with copy
 - `components/TerminalSimulator.tsx` — capability-policy simulator (capped buffer)
 - `components/ArchFlow.tsx` — artifact handoff explorer
 - `components/SupModal.tsx` — `$sup` ephemeral modal (code-split via `next/dynamic`)
-- `lib/workspace.ts` — workspace authority configs
-- `lib/terminal.ts` — pure command evaluator + `$sup` answers (testable, no DOM)
+- `components/ThemeToggle.tsx` — dark/light toggle
+- `components/LogoBrand.tsx` — pixel brand mark
+- `components/Providers.tsx` — client providers
+
+## Updating documentation
+
+1. Read the relevant `PizenLabs/ohgo` source: `README.md`, `CHANGELOG.md`, and
+   `docs/architecture/*.md`.
+2. Edit `lib/docs.ts`. Keep claims behavioural and verifiable — do not promote
+   a roadmap item to an implemented feature.
+3. Bump `RUNTIME_VERSION` when the runtime release changes.
+4. Run `npm run build` before committing.
