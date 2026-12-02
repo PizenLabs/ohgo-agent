@@ -42,7 +42,7 @@ export function evaluateCommand(
       echo,
       {
         id: nextId(),
-        html: `Available Commands &amp; Tools:<br/>- <span class="text-ask-teal">read &lt;file&gt;</span> : Read source (ASK, FUZZ, BUILD)<br/>- <span class="text-fuzz-magenta">go test ./...</span> : Execute tests (FUZZ, BUILD)<br/>- <span class="text-build-blue">edit &lt;file&gt; / write &lt;file&gt;</span> : Mutate (BUILD ONLY)<br/>- <span class="text-pixel-amber">$sup &lt;query&gt;</span> : Ephemeral support`,
+        html: `Available Commands &amp; Tools:<br/>- <span class="text-ask-teal">read / glob / grep / ls</span> : Read &amp; search (ASK, FUZZ, BUILD)<br/>- <span class="text-ask-teal">symbols / graph / refs / structure</span> : Repository intelligence<br/>- <span class="text-fuzz-magenta">bash / check / verify</span> : Execute (FUZZ, BUILD; mutation needs BUILD)<br/>- <span class="text-build-blue">edit / write / delete</span> : Mutate (BUILD ONLY)<br/>- <span class="text-pixel-amber">$sup &lt;query&gt;</span> : Ephemeral support`,
         tone: "gray",
       },
     ];
@@ -124,10 +124,16 @@ export function evaluateCommand(
 export function answerSup(q: string): string {
   const lq = q.toLowerCase();
   if (lq.includes("authority"))
-    return "Authority boundaries are static runtime invariants (ASK=Read, FUZZ=Execute, BUILD=Mutate). Models cannot grant themselves authority.";
+    return "The three workspaces are runtime authority boundaries: ask = read, fuzz = read + execute, build = read + execute + mutate. The per-call gate enforces it; the model cannot grant itself authority.";
   if (lq.includes("fallback") || lq.includes("model"))
-    return "Model resolution follows: CLI flag → Workspace Model → Global Default Model → Built-in Catalog Fallback.";
-  if (lq.includes("ast"))
-    return "OHGO includes a pure Go ported AST search tool for fast structural code introspection without native cgo dependencies.";
+    return "Model resolution: --model (per run) → role profile in settings → legacy workspace override → global model / OHGO_MODEL → built-in catalog default. An unknown model id is an error, never a silent fallback.";
+  if (lq.includes("ast") || lq.includes("structural"))
+    return "Go uses the native go/ast backend. The default cgo build adds pinned tree-sitter adapters for TypeScript/TSX, JavaScript/JSX, Java, C#, Rust, Kotlin, Ruby, Python, C, and C++; the portable build reports those sources as unsupported rather than absent.";
+  if (lq.includes("session"))
+    return "Transcripts live in a pure-Go SQLite store at ~/.ohgo/sessions.db. A resumed session restores its own workspace, project, and effective model snapshot; durable task state lives in <root>/.ohgo/progress.json.";
+  if (lq.includes("verdict") || lq.includes("exit") || lq.includes("completion"))
+    return "Completion is evidence-based: COMPLETED=0, NEEDS_REVIEW=2, PAUSED=3, FAILED=1, CANCELLED=130. A run never completes just because the model stopped.";
+  if (lq.includes("tool"))
+    return "Tools span files (read/write/edit/delete), search (glob/grep/ls), intelligence (symbols/graph/refs/structure/retrieve/investigate), execution (bash/wait/verify/check), workflow (todo/task/artifact/conclude/recall/render_chart/targets), and bounded network access.";
   return "$sup queries run on the SUP model role using ephemeral context. Answers never enter your primary session history or task transcripts.";
 }
