@@ -1,66 +1,10 @@
 "use client";
 
-import { useState, useEffect, type CSSProperties } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import LogoBrand from "./LogoBrand";
 import ThemeToggle from "./ThemeToggle";
-
-const DOC_SECTIONS = [
-  {
-    id: "getting-started",
-    title: "Getting Started",
-    body: [
-      "OHGO is a human-controlled agent runtime for real codebases. It enforces structural execution boundaries: models are untrusted proposal engines, while the runtime controls tool admission, capability policy, and state verification.",
-      "Install the runtime, open your repository, and select a workspace authority boundary (ASK / FUZZ / BUILD) before issuing any turn. Each workspace grants a different mutation authority — see Workspaces below.",
-    ],
-  },
-  {
-    id: "workspaces",
-    title: "The Three Workspaces",
-    body: [
-      "ASK (Teal) — read-only. Understand & reason: search, inspect, plan. Mutation authority: NONE.",
-      "FUZZ (Magenta) — execute without mutating source: run commands, stress tests, reproduce bugs. Mutation authority: EXECUTE YES / MUTATE NO.",
-      "BUILD (Blue) — sole repository mutation authority: patches, file creation, refactors, builds, verification.",
-      "Workspaces are runtime authority boundaries, not UI themes. Ambiguity in intent always resolves downward to READ.",
-    ],
-  },
-  {
-    id: "terminal",
-    title: "Terminal Simulator & Tool Admission",
-    body: [
-      "The runtime simulator demonstrates how tools are admitted or denied below the UI based on the active Capability Policy. Switch workspaces and observe which tool calls are allowed, refused, or redirected.",
-      "Every turn is classified READ / EXECUTE / INVESTIGATE by a deterministic, model-free classifier. Delegation only narrows authority.",
-    ],
-  },
-  {
-    id: "sup",
-    title: "$sup Ephemeral Query Layer",
-    body: [
-      "$sup opens a quick reference query layer on the SUP model role. It never alters main task history, persistent context, or workspace state. Sessions retain resolved effective models across restarts in ~/.ohgo/sessions.db.",
-    ],
-  },
-  {
-    id: "invariants",
-    title: "Core Architectural Invariants",
-    body: [
-      "I1–I4: Exactly three primary workspaces; BUILD is the sole mutation authority.",
-      "I5 & I14: Model output is an untrusted proposal; the capability policy enforces boundaries below the UI.",
-      "I6 & I17: $sup is ephemeral and never mutates persistent state.",
-      "I8 & I10: Sessions resume truthfully; unknown stays unknown.",
-      "I11: <root>/.ohgo/project.yml establishes stable project identity.",
-      "I21–I26: Intent routing is deterministic and model-free; ambiguity resolves to READ.",
-      "I18: Audit-first seams — changes occur only at defined seams through audit, minimal change, and verification.",
-    ],
-  },
-  {
-    id: "completion",
-    title: "Intent-Aware Turns & Completion",
-    body: [
-      "Authority is derived per turn; completion is a state transition, not a stop reason. Verdicts: COMPLETED, NEEDS_REVIEW, PAUSED, FAILED, CANCELLED.",
-      "Exit codes: 0 / 2 / 3 / 1 / 130 respectively. Delegation only narrows authority; the UI projects build · ask/read for the turn, then clears it.",
-    ],
-  },
-];
+import { DOC_SECTIONS } from "@/lib/docs";
 
 export default function InfoClient() {
   const [motionOn, setMotionOn] = useState(true);
@@ -137,7 +81,7 @@ export default function InfoClient() {
             DOCUMENTATION
           </h1>
           <p className="text-[var(--app-muted)] leading-relaxed max-w-2xl text-sm sm:text-base">
-            Guidance on how to use OHGO — workspaces, tool admission, invariants, and completion.
+            Guidance on how to use ohgo — install, workspaces and authority, tools, providers, sessions, completion, and the security model.
           </p>
         </section>
 
@@ -146,7 +90,7 @@ export default function InfoClient() {
           <div className="border-b-2 border-border-pixel pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <h2 className="font-pixel text-3xl text-[var(--app-ink)] tracking-wide">DOCUMENTATION</h2>
-              <p className="text-xs font-mono text-[var(--app-muted)]">How to use OHGO — workspaces, tool admission, invariants, and completion.</p>
+              <p className="text-xs font-mono text-[var(--app-muted)]">Install, authority, tools, providers, completion, and the security model.</p>
             </div>
             <div className="text-xs font-mono text-[var(--app-faint)]">GUIDES</div>
           </div>
@@ -185,10 +129,51 @@ export default function InfoClient() {
                   <div className="font-pixel text-3xl text-ask-teal tracking-wider border-b border-border-pixel pb-3">
                     {s.title}
                   </div>
-                  <div className="space-y-3 text-sm text-[var(--app-muted)] leading-relaxed">
+                  <div className="space-y-4 text-sm text-[var(--app-muted)] leading-relaxed">
                     {s.body.map((p, i) => (
                       <p key={i}>{p}</p>
                     ))}
+
+                    {s.bullets && (
+                      <ul className="space-y-1.5 list-disc pl-5">
+                        {s.bullets.map((item, i) => (
+                          <li key={i}>{item}</li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {s.table && (
+                      <div className="overflow-x-auto border border-border-pixel">
+                        <table className="w-full text-left text-xs font-mono">
+                          <thead className="bg-[var(--app-panel-2)] text-[var(--app-ink)]">
+                            <tr>
+                              {s.table.head.map((h) => (
+                                <th key={h} className="px-3 py-2 border-b border-border-pixel whitespace-nowrap">
+                                  {h}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {s.table.rows.map((row, ri) => (
+                              <tr key={ri} className="border-b border-border-pixel/60 last:border-0">
+                                {row.map((cell, ci) => (
+                                  <td key={ci} className="px-3 py-2 align-top">
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+
+                    {s.code && (
+                      <pre className="overflow-x-auto border border-border-pixel bg-[var(--app-bg)] p-3 text-xs font-mono leading-relaxed text-[var(--app-ink)] whitespace-pre">
+                        {s.code}
+                      </pre>
+                    )}
                   </div>
                   <div className="flex justify-between pt-4 border-t border-border-pixel text-xs font-mono">
                     <button
