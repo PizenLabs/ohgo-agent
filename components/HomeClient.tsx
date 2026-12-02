@@ -262,7 +262,7 @@ export default function HomeClient() {
                 </div>
                 <div className="text-xs font-mono font-semibold text-[var(--app-ink)]">Understand &amp; Reason</div>
                 <p className="text-xs text-[var(--app-muted)] leading-relaxed">
-                  Read-only workspace for understanding user intent, searching codebases, dependency analysis, git inspection, and architectural planning.
+                  Read-only workspace for understanding intent, searching codebases, dependency analysis, and architectural planning.
                 </p>
               </div>
               <div className="space-y-2 pt-3 border-t border-border-pixel">
@@ -270,7 +270,7 @@ export default function HomeClient() {
                 <div className="text-xs font-mono text-red-400 bg-red-950/20 px-2 py-1 border border-red-900/40">NONE (Read Only)</div>
                 <div className="text-[10px] font-mono text-[var(--app-faint)] uppercase pt-1">Allowed Tools:</div>
                 <div className="flex flex-wrap gap-1">
-                  {["read", "grep", "glob", "ls", "webfetch"].map((t) => (
+                  {["read", "grep", "glob", "ls", "web_fetch"].map((t) => (
                     <span key={t} className="text-[10px] font-mono bg-bg-dark text-[var(--app-muted)] px-1.5 py-0.5 border border-border-pixel">{t}</span>
                   ))}
                 </div>
@@ -371,13 +371,13 @@ export default function HomeClient() {
               {[0, 1].map((dup) => (
                 <div key={dup} className="invariant-marquee-group" aria-hidden={dup === 1 ? "true" : undefined}>
                   {[
-                    { t: "I1-I4. THREE AUTHORITIES", tag: "RUNTIME", cls: "text-ask-teal", b: "Exactly three primary workspaces (ASK, FUZZ, BUILD). BUILD is the sole mutation authority. ASK & FUZZ can never mutate code." },
-                    { t: "I5 & I14. MODEL UNTRUSTED", tag: "POLICY", cls: "text-fuzz-magenta", b: "Model output is untrusted proposal. The runtime capability policy enforces boundaries below the UI regardless of model intent or prompts." },
-                    { t: "I6 & I17. EPHEMERAL $SUP", tag: "SUPPORT", cls: "text-build-blue", b: "$sup opens a quick reference query layer on the SUP model role. It never alters main task history, persistent context, or workspace state." },
-                    { t: "I8 & I10. SESSION TRUTH", tag: "PERSISTENCE", cls: "text-pixel-green", b: "Sessions retain resolved effective models across restarts in ~/.ohgo/sessions.db. Unfinished states resume truthfully; unknown stays unknown." },
-                    { t: "I11. PROJECT IDENTITY", tag: "METADATA", cls: "text-pixel-amber", b: "<root>/.ohgo/project.yml establishes stable project identification without duplicating global session storage databases." },
-                    { t: "I21-I26. INTENT ROUTING", tag: "AUTHORITY", cls: "text-fuzz-magenta", b: "Each turn classified READ/EXECUTE/INVESTIGATE by a deterministic, model-free classifier. Delegation only narrows authority; ambiguity resolves downward to READ." },
-                    { t: "I18. AUDIT-FIRST SEAMS", tag: "ENGINE", cls: "text-[var(--app-muted)]", b: "Existing execution engine is preserved. Architectural changes occur only at defined seams through audit, minimal change, and verification." },
+                    { t: "THREE AUTHORITIES", tag: "RUNTIME", cls: "text-ask-teal", b: "Exactly three workspaces (ask, fuzz, build). BUILD is the sole mutation authority; ask and fuzz can never mutate. Plan, review, debug, test, and research are activities inside one, never a fourth workspace." },
+                    { t: "MODEL INPUT, NOT AUTHORITY", tag: "POLICY", cls: "text-fuzz-magenta", b: "Model output is untrusted input. The per-call capability gate enforces boundaries below the UI regardless of model intent or prompts; delegation only narrows authority." },
+                    { t: "EPHEMERAL $SUP", tag: "SUPPORT", cls: "text-build-blue", b: "$sup runs on the SUP role with no tools, no repository context, and no agent loop. It is never persisted, never enters main history, and is never an automatic escalation path." },
+                    { t: "SESSION TRUTH", tag: "PERSISTENCE", cls: "text-pixel-green", b: "Transcripts live in pure-Go SQLite at ~/.ohgo/sessions.db. A resumed session restores its own workspace, project, and effective model snapshot; unknown stays unknown." },
+                    { t: "PROJECT IDENTITY", tag: "METADATA", cls: "text-pixel-amber", b: "<root>/.ohgo/project.yml is the stable project identity. Session storage stays machine-global and authoritative; project metadata never duplicates it." },
+                    { t: "DETERMINISTIC ROUTING", tag: "AUTHORITY", cls: "text-fuzz-magenta", b: "Each turn is classified READ / EXECUTE / INVESTIGATE by a deterministic, model-free classifier plus intent grounding. Ambiguity resolves downward; crossing ASK is always a human decision." },
+                    { t: "AUDIT-FIRST SEAMS", tag: "ENGINE", cls: "text-[var(--app-muted)]", b: "Changes occur only at defined seams through audit, minimal change, and verification. Completion is decided from observed evidence, never from the model stopping." },
                   ].map((c) => (
                     <div key={`${dup}-${c.t}`} className="pixel-box p-4 bg-panel-dark space-y-2 invariant-marquee-item font-mono text-xs">
                       <div className={`${c.cls} font-bold flex items-center justify-between`}>
@@ -408,14 +408,14 @@ export default function HomeClient() {
                 </div>
                 {[
                   ["ASK", "READ", "ASK"],
-                  ["ASK", "EXECUTE", "REFUSED → /build"],
-                  ["ASK", "INVESTIGATE", "REFUSED → /fuzz"],
-                  ["BUILD", "READ", "ASK semantics, BUILD stays"],
+                  ["ASK", "EXECUTE", "CONFIRM → BUILD"],
+                  ["ASK", "INVESTIGATE", "CONFIRM → FUZZ"],
+                  ["BUILD", "READ", "READ semantics, BUILD stays"],
                   ["BUILD", "EXECUTE", "BUILD"],
-                  ["BUILD", "INVESTIGATE", "FUZZ semantics, BUILD stays"],
-                  ["FUZZ", "READ", "ASK semantics, FUZZ stays"],
+                  ["BUILD", "INVESTIGATE", "AUTO → FUZZ"],
+                  ["FUZZ", "READ", "READ semantics, FUZZ stays"],
                   ["FUZZ", "INVESTIGATE", "FUZZ"],
-                  ["FUZZ", "EXECUTE", "REFUSED → /build"],
+                  ["FUZZ", "EXECUTE", "MUTATION DENIED"],
                 ].map(([a, i, r]) => (
                   <div key={`${a}-${i}`} className="grid grid-cols-3 gap-2">
                     <span className="text-ask-teal">{a}</span>
@@ -439,7 +439,7 @@ export default function HomeClient() {
                 ))}
               </div>
               <p className="text-[10px] font-mono text-[var(--app-faint)] pt-2 border-t border-border-pixel">
-                ohgo run exits 0 / 2 / 3 / 1 / 130. Delegation only narrows authority; the UI projects <span className="text-[var(--app-ink)]">build · ask/read</span> for the turn, then clears it.
+                ohgo run exits 0 / 2 / 3 / 1 / 130. BUILD ↔ FUZZ moves are automatic only when the task's persisted contract already authorizes the capability; crossing ASK always needs a human confirmation.
               </p>
             </div>
           </div>
