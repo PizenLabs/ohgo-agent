@@ -20,11 +20,13 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "OHGO — Human-Controlled Agent Runtime",
-  // Directory-listing metadata (renders as <meta name="..."> tags), not
-  // HTTP wire headers — no runtime code field carries category/description
-  // on the wire.
+  // Website/directory metadata, not the OpenRouter request identity. OpenRouter
+  // attribution travels in HTTP headers from the runtime
+  // (HTTP-Referer, X-OpenRouter-Title, X-OpenRouter-Categories: cli-agent);
+  // "agent-runtime" is not a recognized OpenRouter category.
   category: "agent-runtime",
-  description: "A coding agent with a controlled runtime.",
+  description:
+    "Human-controlled agent runtime for real codebases. A coding agent with explicit approval, workspace authority, and a controlled runtime.",
   metadataBase: new URL("https://ohgo.pizenlabs.dev"),
   icons: {
     icon: [
