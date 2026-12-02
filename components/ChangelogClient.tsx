@@ -104,7 +104,16 @@ export default function ChangelogClient() {
             CHANGELOG
           </h1>
           <p className="text-[var(--app-muted)] leading-relaxed max-w-2xl text-sm sm:text-base">
-            Latest updates and changes to the OHGO platform.
+            Latest changes to this site. Runtime releases are tracked in the{" "}
+            <a
+              href="https://github.com/PizenLabs/ohgo/blob/main/CHANGELOG.md"
+              target="_blank"
+              rel="noreferrer"
+              className="text-build-blue underline underline-offset-2 hover:text-ask-teal"
+            >
+              upstream changelog
+            </a>
+            .
           </p>
         </section>
 
