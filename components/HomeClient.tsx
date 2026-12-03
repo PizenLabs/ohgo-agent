@@ -116,7 +116,7 @@ export default function HomeClient() {
               <span className="hidden sm:inline">$sup QUERY</span>
             </button>
             <Link href="/info" className="pixel-btn h-9 text-xs !px-2.5">
-              INFO
+              DOCUMENT
             </Link>
             <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer" aria-label="OHGO on GitHub" className="pixel-btn h-9 text-xs !px-2.5">
               <span className="sm:hidden">GH</span>
