@@ -126,9 +126,14 @@ export default function HomeClient() {
         </div>
       </header>
 
-      <main className="flex-grow max-w-7xl w-full mx-auto px-4 py-8 space-y-12">
-        {/* Hero */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
+      {/* Hero — dedicated full-width stage that owns the entire first screen.
+          Height = viewport minus the 75px sticky header (so the stage's bottom
+          border sits exactly on the fold and no content section shares it). */}
+      <div
+        id="hero"
+        className="relative w-full border-b-2 border-border-pixel bg-panel-dark/30 lg:flex lg:min-h-[calc(100svh-4.75rem)] lg:items-center"
+      >
+        <section aria-label="OHGO introduction" className="max-w-7xl w-full mx-auto px-4 py-14 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center space-x-2 px-3 py-1 bg-panel-dark border border-border-pixel text-xs font-mono">
               <span className="w-2 h-2 rounded-full bg-pixel-green animate-pulse" />
@@ -227,7 +232,9 @@ export default function HomeClient() {
             </div>
           </div>
         </section>
+      </div>
 
+      <main className="flex-grow max-w-7xl w-full mx-auto px-4 pt-12 sm:pt-16 pb-10 space-y-12">
         {/* 00 Install — copyable command box sourced from the upstream README */}
         <section id="install" className="space-y-5 pt-2 scroll-mt-20">
           <div className="border-b-2 border-border-pixel pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
