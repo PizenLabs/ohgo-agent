@@ -312,7 +312,7 @@ canvas.pixelated {
    .brand-glow    → accent-tinted drop-shadow pulse (filter)
    .brand-dew     → subtle water droplets glinting on the mark (hero only)
    .brand-bubbles → pixel bubbles rising from the mouth (hero only)
-   .brand-word    → per-letter idle wave on the OHGO wordmark
+   .brand-word    → per-letter idle wave on the ohgo wordmark
    Periods are co-prime-ish (7s / 2.2s / 3.4s / 4.2s) so layers never
    pulse in lockstep. Mini header keeps drift+glow only for calm chrome. */
 .brand {
