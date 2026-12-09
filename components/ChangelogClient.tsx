@@ -11,7 +11,7 @@ const CHANGELOG = [
     date: "2026-10-22",
     tag: "INITIAL",
     items: [
-      "Initial public release of the OHGO human-controlled agent runtime landing site.",
+      "Initial public release of the ohgo human-controlled agent runtime landing site.",
       "Three workspaces (ASK, FUZZ, BUILD) with distinct mutation authority boundaries.",
       "Runtime simulator demonstrating capability-policy tool admission.",
       "Architecture & artifact handoff explorer.",
@@ -61,8 +61,8 @@ export default function ChangelogClient() {
             <LogoBrand variant="mini" accent="#2dd4bf" />
             <div className="min-w-0">
               <Link href="/" className="font-pixel text-xl sm:text-2xl tracking-wider text-[var(--app-ink)] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
-                <span className="brand-word" aria-label="OHGO">
-                  <span>O</span><span>H</span><span>G</span><span>O</span>
+                <span className="brand-word" aria-label="ohgo">
+                  <span>o</span><span>h</span><span>g</span><span>o</span>
                 </span>{" "}
                 <span className="hidden sm:inline text-xs font-mono px-1.5 py-0.5 bg-border-pixel/50 text-[var(--app-faint)] rounded-none border border-gray-600">
                   v1.0
@@ -86,7 +86,7 @@ export default function ChangelogClient() {
             >
               MOTION<span className="hidden sm:inline">: {motionOn ? "ON" : "OFF"}</span>
             </button>
-            <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer" aria-label="OHGO on GitHub" className="pixel-btn h-9 text-xs !px-2.5">
+            <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer" aria-label="ohgo on GitHub" className="pixel-btn h-9 text-xs !px-2.5">
               <span className="sm:hidden">GH</span>
               <span className="hidden sm:inline">GITHUB</span>
             </a>

@@ -85,8 +85,8 @@ export default function HomeClient() {
             <LogoBrand variant="mini" accent={data.color} />
             <div className="min-w-0">
               <a href="#" className="font-pixel text-xl sm:text-2xl tracking-wider text-[var(--app-ink)] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
-                <span className="brand-word" aria-label="OHGO">
-                  <span>O</span><span>H</span><span>G</span><span>O</span>
+                <span className="brand-word" aria-label="ohgo">
+                  <span>o</span><span>h</span><span>g</span><span>o</span>
                 </span>{" "}
                 <span className="hidden sm:inline text-xs font-mono px-1.5 py-0.5 bg-border-pixel/50 text-[var(--app-faint)] rounded-none border border-gray-600">
                   v1.0
@@ -118,7 +118,7 @@ export default function HomeClient() {
             <Link href="/info" className="pixel-btn h-9 text-xs !px-2.5">
               DOCUMENT
             </Link>
-            <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer" aria-label="OHGO on GitHub" className="pixel-btn h-9 text-xs !px-2.5">
+            <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer" aria-label="ohgo on GitHub" className="pixel-btn h-9 text-xs !px-2.5">
               <span className="sm:hidden">GH</span>
               <span className="hidden sm:inline">GITHUB</span>
             </a>
@@ -133,7 +133,7 @@ export default function HomeClient() {
         id="hero"
         className="relative w-full border-b-2 border-border-pixel bg-panel-dark/30 lg:flex lg:min-h-[calc(100svh-4.75rem)] lg:items-center"
       >
-        <section aria-label="OHGO introduction" className="max-w-7xl w-full mx-auto px-4 py-14 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <section aria-label="ohgo introduction" className="max-w-7xl w-full mx-auto px-4 py-14 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center space-x-2 px-3 py-1 bg-panel-dark border border-border-pixel text-xs font-mono">
               <span className="w-2 h-2 rounded-full bg-pixel-green animate-pulse" />
@@ -151,7 +151,7 @@ export default function HomeClient() {
             </h1>
 
             <p className="text-[var(--app-muted)] leading-relaxed max-w-2xl text-sm sm:text-base">
-              OHGO enforces structural execution boundaries across your codebase. Models are untrusted
+              ohgo enforces structural execution boundaries across your codebase. Models are untrusted
               proposal engines—the runtime controls tool admission, capability policy, and state verification.
             </p>
 
@@ -196,7 +196,7 @@ export default function HomeClient() {
                 className="absolute top-2 right-3 text-[10px] font-mono px-1.5 bg-bg-dark border border-border-pixel"
                 style={{ color: data.color }}
               >
-                OHGO_{workspace}
+                ohgo_{workspace}
               </div>
 
               <div ref={heroMotionRef} className="my-6 relative flex justify-center items-center w-full">
@@ -339,7 +339,7 @@ export default function HomeClient() {
           <div className="border-b-2 border-border-pixel pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <h2 className="font-pixel text-2xl sm:text-3xl text-[var(--app-ink)] tracking-wide">02. RUNTIME SIMULATOR &amp; TOOL ADMISSION</h2>
-              <p className="text-xs font-mono text-[var(--app-muted)]">Test how OHGO admits or denies tools below the UI based on Capability Policy.</p>
+              <p className="text-xs font-mono text-[var(--app-muted)]">Test how ohgo admits or denies tools below the UI based on Capability Policy.</p>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono text-[var(--app-muted)]">ACTIVE:</span>

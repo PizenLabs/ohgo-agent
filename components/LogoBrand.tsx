@@ -16,7 +16,7 @@ interface BrandStyle extends CSSProperties {
 }
 
 /**
- * Animated OHGO brand mark.
+ * Animated ohgo brand mark.
  *
  * Layered compositor-friendly motion (one animated property per layer):
  * - outer `.brand-float logo-bounce` — up-down bounce on hero (right side)
@@ -41,7 +41,7 @@ function LogoBrand({ variant = "mini", accent }: LogoBrandProps) {
           <span className={isMini ? "brand-breathe-static" : "brand-breathe"}>
             <Image
               src={`${BASE_PATH}/ohgo-logo-pixel.svg`}
-              alt="OHGO logo"
+              alt="ohgo logo"
               width={isMini ? 48 : 330}
               // The source SVG is square (1254×1254), so both variants use
               // square dimensions. A non-square attribute ratio makes the
