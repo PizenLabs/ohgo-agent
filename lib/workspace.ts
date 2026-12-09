@@ -20,7 +20,7 @@ export const WORKSPACE_DATA: Record<WorkspaceKey, WorkspaceData> = {
     title: "ASK [READ-ONLY]",
     mutation: "DENIED ✗",
     colorName: "Teal (#2dd4bf)",
-    statusTitle: "OHGO BLOB — ASK MODE",
+    statusTitle: "ohgo BLOB — ASK MODE",
     statusDesc:
       "Analyzing symbols, reading specs, & planning tasks. No code changes allowed.",
     emotion: "CALM_REASONING",
@@ -33,7 +33,7 @@ export const WORKSPACE_DATA: Record<WorkspaceKey, WorkspaceData> = {
     title: "FUZZ [EXPLORE/TEST]",
     mutation: "EXECUTE YES / MUTATE NO",
     colorName: "Magenta (#f43f5e)",
-    statusTitle: "OHGO BLOB — FUZZ MODE",
+    statusTitle: "ohgo BLOB — FUZZ MODE",
     statusDesc:
       "Executing tests, probing edge cases & hunting bugs. Mutation strictly blocked.",
     emotion: "ADVERSARIAL_PROBING",
@@ -46,7 +46,7 @@ export const WORKSPACE_DATA: Record<WorkspaceKey, WorkspaceData> = {
     title: "BUILD [MUTATE]",
     mutation: "ALLOWED ✓",
     colorName: "Blue (#3b82f6)",
-    statusTitle: "OHGO BLOB — BUILD MODE",
+    statusTitle: "ohgo BLOB — BUILD MODE",
     statusDesc:
       "Full repository mutation authority active. Modifying files & running verifications.",
     emotion: "AUTHORITATIVE_BUILD",
