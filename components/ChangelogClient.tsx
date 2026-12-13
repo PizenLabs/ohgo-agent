@@ -73,7 +73,7 @@ export default function ChangelogClient() {
 
           <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-mono" aria-label="Sections">
             <Link href="/" className="text-[var(--app-muted)] hover:text-ask-teal transition-colors">HOME</Link>
-            <Link href="/info" className="text-[var(--app-muted)] hover:text-ask-teal transition-colors">DOCUMENTATION</Link>
+            <Link href="/docs" className="text-[var(--app-muted)] hover:text-ask-teal transition-colors">DOCUMENTATION</Link>
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
@@ -152,7 +152,7 @@ export default function ChangelogClient() {
             <span className="hidden sm:inline">·</span>
             <span>LICENSE: Apache-2.0</span>
             <span className="hidden sm:inline">·</span>
-            <Link href="/info" className="hover:text-[var(--app-ink)] transition-colors">Documentation</Link>
+            <Link href="/docs" className="hover:text-[var(--app-ink)] transition-colors">Documentation</Link>
           </div>
           <div className="flex space-x-4">
             <span>ASK: Teal</span>
