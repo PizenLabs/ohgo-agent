@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
-import { VT323, JetBrains_Mono } from "next/font/google";
+import { VT323, JetBrains_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
 // next/font: self-hosted, zero render-blocking Google Fonts requests.
 // `display: swap` avoids FOIT; subsets trimmed to latin.
+// VT323 is display-only (wordmark, headings, numerals); Inter carries prose
+// and UI text; JetBrains Mono is for code and labels. Keeping each fontpack
+// to its one job is what makes the pixel-art styling feel refined rather
+// than noisy — the brand pixels stay in the marks, not in body copy.
 const vt323 = VT323({
   weight: "400",
   subsets: ["latin"],
@@ -12,21 +16,30 @@ const vt323 = VT323({
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  weight: ["300", "400", "600", "800"],
+  weight: ["400", "500", "700"],
   subsets: ["latin"],
   variable: "--font-mono2",
   display: "swap",
 });
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "ohgo",
+  title: {
+    default: "ohgo — Human-controlled agent runtime",
+    template: "%s · ohgo",
+  },
   // Website/directory metadata, not the OpenRouter request identity. OpenRouter
   // attribution travels in HTTP headers from the runtime
   // (HTTP-Referer, X-OpenRouter-Title, X-OpenRouter-Categories: cli-agent);
   // "agent-runtime" is not a recognized OpenRouter category.
   category: "agent-runtime",
   description:
-    "Human-controlled agent runtime for real codebases.",
+    "ohgo is an Apache-2.0, single-binary agent runtime for real codebases: ask/fuzz/build workspaces gate every tool call below the model, and completion is decided from evidence, not from a model stopping.",
   metadataBase: new URL("https://ohgo.pizenlabs.dev"),
   icons: {
     icon: [
@@ -53,7 +66,7 @@ export default function RootLayout({
     // data-theme defaults to dark; the inline script corrects it pre-paint
     // from localStorage / prefers-color-scheme to avoid a theme flash.
     // suppressHydrationWarning on <html> also covers that pre-paint rewrite.
-    <html lang="en" data-theme="dark" className={`${vt323.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${vt323.variable} ${jetbrainsMono.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
