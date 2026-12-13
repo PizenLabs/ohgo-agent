@@ -28,7 +28,7 @@ const nextConfig = {
   // `NEXT_PUBLIC_BASE_PATH=/<repo> next build` reproduce Project Pages faithfully.
   images: { unoptimized: true },
   // Emit `out/<route>/index.html` so GitHub Pages serves clean URLs
-  // (e.g. /info) instead of requiring the `.html` suffix.
+  // (e.g. /docs) instead of requiring the `.html` suffix.
   trailingSlash: true,
 };
 

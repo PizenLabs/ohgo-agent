@@ -13,7 +13,7 @@ const TONE_CLASS: Record<TerminalLine["tone"], string> = {
   teal: "text-ask-teal",
   red: "text-red-400",
   green: "text-pixel-green",
-  magenta: "text-fuzz-magenta",
+  purple: "text-fuzz-purple",
   amber: "text-pixel-amber",
   white: "text-white font-bold",
 };
@@ -140,7 +140,7 @@ function TerminalSimulator({ workspace, onSupQuery, externalLog = null }: Props)
         <button onClick={() => run("read internal/runtime.go")} className="px-2 py-1 bg-bg-dark text-[var(--app-muted)] hover:text-[var(--app-ink)] border border-border-pixel text-[11px]">
           Read Code
         </button>
-        <button onClick={() => run("edit main.go")} className="px-2 py-1 bg-bg-dark text-fuzz-magenta hover:text-[var(--app-ink)] border border-fuzz-magenta/40 text-[11px]">
+        <button onClick={() => run("edit main.go")} className="px-2 py-1 bg-bg-dark text-fuzz-purple hover:text-[var(--app-ink)] border border-fuzz-purple/40 text-[11px]">
           Mutate File
         </button>
         <button onClick={() => run("go test -race ./...")} className="px-2 py-1 bg-bg-dark text-ask-teal hover:text-[var(--app-ink)] border border-ask-teal/40 text-[11px]">
