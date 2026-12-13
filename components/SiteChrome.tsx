@@ -1,0 +1,174 @@
+"use client";
+
+import Link from "next/link";
+import type { ReactNode } from "react";
+import LogoBrand from "./LogoBrand";
+import ThemeToggle from "./ThemeToggle";
+import { RUNTIME_VERSION } from "@/lib/docs";
+
+export interface NavItem {
+  label: string;
+  href: string;
+  /** Anchor links stay on the current page; routes use <Link>. */
+  external?: boolean;
+  active?: boolean;
+}
+
+interface SiteHeaderProps {
+  /** Workspace accent for the mini mark glow. Defaults to ask-teal. */
+  accent?: string;
+  nav?: NavItem[];
+  /** Page-specific actions rendered before ThemeToggle (e.g. $sup on home). */
+  children?: ReactNode;
+  /** Opt out of the motion toggle (pages without brand motion). */
+  motionToggle?: { on: boolean; onToggle: () => void };
+}
+
+/**
+ * Shared site chrome — one header/footer for home, docs and changelog.
+ * Previously each client hand-rolled its own copy and they had already
+ * drifted (docs said v0.1.4, home/changelog said v1.0). Version now comes
+ * from a single source (RUNTIME_VERSION in lib/docs.ts).
+ */
+export function SiteHeader({ accent = "#2dd4bf", nav = [], children, motionToggle }: SiteHeaderProps) {
+  return (
+    <header className="sticky top-0 z-40 border-b border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-bg)_88%,transparent)] backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2.5 sm:px-4">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <LogoBrand variant="mini" accent={accent} />
+          <Link
+            href="/"
+            className="flex items-center gap-2 whitespace-nowrap font-pixel text-[1.45rem] leading-none tracking-wider text-[var(--app-ink)]"
+            aria-label="ohgo home"
+          >
+            <span className="brand-word" aria-hidden>
+              <span>o</span><span>h</span><span>g</span><span>o</span>
+            </span>
+            <span className="hidden border border-[var(--app-border)] bg-[var(--app-panel-2)] px-1.5 py-0.5 font-mono text-[10px] tracking-widest text-[var(--app-faint)] sm:inline">
+              v{RUNTIME_VERSION}
+            </span>
+          </Link>
+        </div>
+
+        <nav className="ml-2 hidden items-center gap-5 font-mono text-[11px] font-bold tracking-[0.08em] lg:flex" aria-label="Sections">
+          {nav.map((item) =>
+            item.external ? (
+              <a
+                key={item.label}
+                href={item.href}
+                aria-current={item.active ? "page" : undefined}
+                className={`transition-colors hover:text-[var(--active-accent)] ${item.active ? "text-[var(--active-accent)]" : "text-[var(--app-muted)]"}`}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.label}
+                href={item.href}
+                aria-current={item.active ? "page" : undefined}
+                className={`transition-colors hover:text-[var(--active-accent)] ${item.active ? "text-[var(--active-accent)]" : "text-[var(--app-muted)]"}`}
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
+        </nav>
+
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {children}
+          <ThemeToggle />
+          {motionToggle && (
+            <button
+              type="button"
+              onClick={motionToggle.onToggle}
+              aria-pressed={motionToggle.on}
+              title="Toggle brand motion (overrides OS reduced-motion)"
+              className="pixel-btn h-9 !px-2.5"
+            >
+              Motion<span className="hidden sm:inline">: {motionToggle.on ? "On" : "Off"}</span>
+            </button>
+          )}
+          <a
+            href="https://github.com/PizenLabs/ohgo"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="ohgo on GitHub"
+            className="pixel-btn h-9 !px-2.5"
+          >
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden className="hidden sm:block">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-3.53-.54-3.53-.54-.48-.61-1.16-.78-1.16-.78-.95-.65.07-.64.07-.64 1.05.07 1.6 1.08 1.6 1.08.93 1.59 2.44 1.13 3.03.87.1-.68.37-1.14.67-1.4-2.38-.27-4.87-1.19-4.87-5.3 0-1.17.42-2.13 1.1-2.88-.11-.27-.48-1.36.11-2.83 0 0 .9-.29 2.95 1.1a10.3 10.3 0 0 1 2.68-.36c.91.01 1.83.12 2.68.36 2.05-1.39 2.95-1.1 2.95-1.1.59 1.47.22 2.56.11 2.83.69.75 1.1 1.71 1.1 2.88 0 4.12-2.5 5.03-4.88 1.3.38.33.72 1 .72 2.04 0 1.47-.01 2.65-.01 3.01 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+            </svg>
+            <span className="sm:hidden">GH</span>
+            <span className="hidden sm:inline">GitHub</span>
+          </a>
+        </div>
+      </div>
+      <div className="pixel-strip" aria-hidden />
+    </header>
+  );
+}
+
+export function SiteFooter({ showWorkspaces = true }: { showWorkspaces?: boolean }) {
+  return (
+    <footer className="border-t border-[var(--app-border)] bg-[var(--app-panel)] py-5 font-mono text-[11px] text-[var(--app-faint)]">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:flex-row">
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+          <a href="https://pizenlabs.dev" target="_blank" rel="noreferrer" className="transition-colors hover:text-[var(--app-ink)]">
+            © PizenLabs
+          </a>
+          <span aria-hidden>·</span>
+          <span>Apache-2.0</span>
+          <span aria-hidden>·</span>
+          <span>Runtime v{RUNTIME_VERSION}</span>
+        </div>
+        <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+          <Link href="/" className="transition-colors hover:text-[var(--app-ink)]">Home</Link>
+          <Link href="/docs" className="transition-colors hover:text-[var(--app-ink)]">Documentation</Link>
+          <Link href="/changelog" className="transition-colors hover:text-[var(--app-ink)]">Changelog</Link>
+          <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer" className="transition-colors hover:text-[var(--app-ink)]">
+            GitHub ↗
+          </a>
+        </nav>
+        {showWorkspaces && (
+          <div className="hidden items-center gap-3 md:flex" aria-label="Workspace colours">
+            <span><i className="mr-1.5 inline-block h-2 w-2 bg-ask-teal" aria-hidden />ask</span>
+            <span><i className="mr-1.5 inline-block h-2 w-2 bg-fuzz-purple" aria-hidden />fuzz</span>
+            <span><i className="mr-1.5 inline-block h-2 w-2 bg-build-blue" aria-hidden />build</span>
+          </div>
+        )}
+      </div>
+    </footer>
+  );
+}
+
+/** Section heading used on home/changelog: pixel numeral + title + specific meta. */
+export function SectionHead({
+  index,
+  title,
+  description,
+  meta,
+}: {
+  index: string;
+  title: string;
+  description?: string;
+  meta?: ReactNode;
+}) {
+  return (
+    <div className="flex flex-col justify-between gap-2 border-b border-[var(--app-border)] pb-3 sm:flex-row sm:items-end">
+      <div className="flex items-start gap-3">
+        <span className="mt-0.5 inline-grid h-6 min-w-8 place-items-center border border-[var(--app-border-strong)] bg-[var(--app-panel)] px-1 font-pixel text-base leading-none text-[var(--active-accent)] shadow-[2px_2px_0_var(--app-shadow)]" aria-hidden>
+          {index}
+        </span>
+        <div>
+          <h2 className="font-pixel text-[1.7rem] leading-none tracking-wide text-[var(--app-ink)] sm:text-3xl">{title}</h2>
+          {description && <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-[var(--app-muted)]">{description}</p>}
+        </div>
+      </div>
+      {meta && (
+        <div className="pl-11 font-mono text-[10px] font-bold tracking-[0.12em] text-[var(--app-faint)] uppercase sm:pl-0 sm:text-right">
+          {meta}
+        </div>
+      )}
+    </div>
+  );
+}

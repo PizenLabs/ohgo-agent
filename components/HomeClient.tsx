@@ -9,7 +9,7 @@ import InstallBox from "./InstallBox";
 import ArchFlow from "./ArchFlow";
 import Providers from "./Providers";
 import LogoBrand from "./LogoBrand";
-import ThemeToggle from "./ThemeToggle";
+import { SiteHeader, SiteFooter, SectionHead } from "./SiteChrome";
 
 // Code-split: modal JS excluded from initial bundle, loaded on first open.
 const SupModal = dynamic(() => import("./SupModal"), { ssr: false });
@@ -79,81 +79,62 @@ export default function HomeClient() {
     >
       <div className="scanlines" aria-hidden />
 
-      <header className="border-b-2 border-border-pixel bg-panel-dark/90 sticky top-0 z-40 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-2 sm:gap-x-3 gap-y-1.5">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <LogoBrand variant="mini" accent={data.color} />
-            <div className="min-w-0">
-              <a href="#" className="font-pixel text-xl sm:text-2xl tracking-wider text-[var(--app-ink)] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
-                <span className="brand-word" aria-label="ohgo">
-                  <span>o</span><span>h</span><span>g</span><span>o</span>
-                </span>{" "}
-                <span className="hidden sm:inline text-xs font-mono px-1.5 py-0.5 bg-border-pixel/50 text-[var(--app-faint)] rounded-none border border-gray-600">
-                  v1.0
-                </span>
-              </a>
-            </div>
-          </div>
-
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-mono" aria-label="Sections">
-            <a href="#install" className="text-[var(--app-muted)] hover:text-ask-teal transition-colors">INSTALL</a>
-            <a href="#workspaces" className="text-[var(--app-muted)] hover:text-ask-teal transition-colors">WORKSPACES</a>
-            <a href="#simulator" className="text-[var(--app-muted)] hover:text-ask-teal transition-colors">TERMINAL SIMULATOR</a>
-            <a href="#architecture" className="text-[var(--app-muted)] hover:text-ask-teal transition-colors">ARCHITECTURE</a>
-            <a href="#invariants" className="text-[var(--app-muted)] hover:text-ask-teal transition-colors">INVARIANTS</a>
-            <a href="#intent" className="hidden xl:inline text-[var(--app-muted)] hover:text-ask-teal transition-colors">INTENT</a>
-            <a href="#providers" className="hidden xl:inline text-[var(--app-muted)] hover:text-ask-teal transition-colors">PROVIDERS</a>
-          </nav>
-
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
-            <ThemeToggle />
-            <button
-              onClick={() => openSup()}
-              className="pixel-btn h-9 text-xs !px-2.5 text-pixel-amber border-pixel-amber hover:bg-pixel-amber/20"
-              aria-label="$sup query"
-            >
-              <span className="sm:hidden">$SUP</span>
-              <span className="hidden sm:inline">$sup QUERY</span>
-            </button>
-            <Link href="/docs" className="pixel-btn h-9 text-xs !px-2.5">
-              DOCUMENT
-            </Link>
-            <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer" aria-label="ohgo on GitHub" className="pixel-btn h-9 text-xs !px-2.5">
-              <span className="sm:hidden">GH</span>
-              <span className="hidden sm:inline">GITHUB</span>
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader
+        accent={data.color}
+        nav={[
+          { label: "Install", href: "#install", external: true },
+          { label: "Workspaces", href: "#workspaces", external: true },
+          { label: "Simulator", href: "#simulator", external: true },
+          { label: "Architecture", href: "#architecture", external: true },
+          { label: "Invariants", href: "#invariants", external: true },
+        ]}
+      >
+        <button
+          onClick={() => openSup()}
+          className="pixel-btn h-9 !px-2.5 !border-pixel-amber !text-pixel-amber hover:!bg-pixel-amber/15"
+          aria-label="$sup query"
+        >
+          <span className="sm:hidden">$sup</span>
+          <span className="hidden sm:inline">$sup query</span>
+        </button>
+        <Link href="/docs" className="pixel-btn pixel-btn-ask h-9 !px-2.5">
+          Docs
+        </Link>
+      </SiteHeader>
 
       {/* Hero — dedicated full-width stage that owns the entire first screen.
           Height = viewport minus the 75px sticky header (so the stage's bottom
           border sits exactly on the fold and no content section shares it). */}
       <div
         id="hero"
-        className="relative w-full border-b-2 border-border-pixel bg-panel-dark/30 lg:flex lg:min-h-[calc(100svh-4.75rem)] lg:items-center"
+        className="relative w-full border-b border-[var(--app-border)] bg-[var(--app-panel)]/40 lg:flex lg:min-h-[calc(100svh-4.35rem)] lg:items-center"
       >
-        <section aria-label="ohgo introduction" className="max-w-7xl w-full mx-auto px-4 py-14 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 bg-panel-dark border border-border-pixel text-xs font-mono">
-              <span className="w-2 h-2 rounded-full bg-pixel-green animate-pulse" />
-              <span className="text-[var(--app-muted)]">HUMAN-CONTROLLED AGENT RUNTIME FOR REAL CODEBASES</span>
+        <section aria-label="ohgo introduction" className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 py-14 sm:py-16 lg:grid-cols-12 lg:py-20">
+          <div className="space-y-6 lg:col-span-7">
+            <div className="inline-flex items-center gap-2 border border-[var(--app-border)] bg-[var(--app-panel)] px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--app-muted)] uppercase shadow-[2px_2px_0_var(--app-shadow)]">
+              <span className="px-dot" aria-hidden />
+              <span>Human-controlled agent runtime · Apache-2.0</span>
             </div>
 
-            <h1 className="font-pixel text-4xl min-[380px]:text-5xl sm:text-6xl text-[var(--app-ink)] tracking-wide leading-tight">
-              DYNAMIC PATH.
+            <h1 className="font-pixel text-5xl leading-[0.95] tracking-wide text-[var(--app-ink)] min-[380px]:text-6xl sm:text-7xl">
+              Dynamic path.
               <br />
               <span className="transition-colors duration-300" style={{ color: data.color }}>
-                {data.name} AUTHORITY.
+                {data.name} authority.
               </span>
               <br />
-              TRUTHFUL STATE.
+              Truthful state.
             </h1>
 
-            <p className="text-[var(--app-muted)] leading-relaxed max-w-2xl text-sm sm:text-base">
+            <p className="max-w-2xl text-[15px] leading-[1.8] text-[var(--app-muted)] sm:text-base">
               ohgo enforces structural execution boundaries across your codebase. Models are untrusted
-              proposal engines—the runtime controls tool admission, capability policy, and state verification.
+              proposal engines — the runtime controls tool admission, capability policy, and state
+              verification, so what a run claims is what it actually did.
             </p>
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <a href="#install" className="pixel-btn pixel-btn-ask h-10 !px-4">Install ohgo →</a>
+              <Link href="/docs" className="pixel-btn h-10 !px-4">Read the docs</Link>
+            </div>
 
             <div className="space-y-3 pt-2">
               <div className="text-xs font-mono text-[var(--app-faint)] uppercase tracking-wider">
@@ -190,7 +171,7 @@ export default function HomeClient() {
           </div>
 
           <div className="lg:col-span-5 flex flex-col items-center">
-            <div className="pixel-box p-6 w-full max-w-md flex flex-col items-center bg-panel-dark text-center relative overflow-hidden">
+            <div className="pixel-box pixel-corners pixel-dither relative flex w-full max-w-md flex-col items-center overflow-hidden bg-[var(--app-panel)] p-6 text-center">
               <div className="absolute top-2 left-3 text-[10px] font-mono text-[var(--app-faint)]">BRAND // UNIFORM</div>
               <div
                 className="absolute top-2 right-3 text-[10px] font-mono px-1.5 bg-bg-dark border border-border-pixel"
@@ -237,28 +218,24 @@ export default function HomeClient() {
       <main className="flex-grow max-w-7xl w-full mx-auto px-4 pt-12 sm:pt-16 pb-10 space-y-12">
         {/* 00 Install — copyable command box sourced from the upstream README */}
         <section id="install" className="space-y-5 pt-2 scroll-mt-20">
-          <div className="border-b-2 border-border-pixel pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <h2 className="font-pixel text-2xl sm:text-3xl text-[var(--app-ink)] tracking-wide">00. INSTALL</h2>
-              <p className="text-xs font-mono text-[var(--app-muted)]">
-                Pick a method and copy the exact command. The release script is SHA-256 verified before it installs.
-              </p>
-            </div>
-            <div className="text-xs font-mono text-[var(--app-faint)]">STATIC BINARY · CGO_ENABLED=0</div>
-          </div>
+          <SectionHead
+            index="00"
+            title="Install"
+            description="Pick a method and copy the exact command. The release script is SHA-256 verified before it installs."
+            meta="Static binary · CGO_ENABLED=0"
+          />
 
           <InstallBox />
         </section>
 
         {/* 01 Workspaces (static — no JS) */}
         <section id="workspaces" className="space-y-6 pt-6 scroll-mt-20">
-          <div className="border-b-2 border-border-pixel pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <h2 className="font-pixel text-2xl sm:text-3xl text-[var(--app-ink)] tracking-wide">01. THE THREE WORKSPACES</h2>
-              <p className="text-xs font-mono text-[var(--app-muted)]">Architectural Invariant: Workspaces are runtime authority boundaries, not UI visual themes.</p>
-            </div>
-            <div className="text-xs font-mono text-[var(--app-faint)]">EXACTLY 3 PRIMARY WORKSPACES</div>
-          </div>
+          <SectionHead
+            index="01"
+            title="The three workspaces"
+            description="Workspaces are runtime authority boundaries, not UI themes. Exactly three — plan, review and debug are activities inside one, never a fourth."
+            meta="ask / fuzz / build"
+          />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="pixel-box pixel-box-interactive p-5 flex flex-col justify-between space-y-4 border-l-4 border-l-ask-teal">
@@ -284,11 +261,11 @@ export default function HomeClient() {
               </div>
             </div>
 
-            <div className="pixel-box pixel-box-interactive p-5 flex flex-col justify-between space-y-4 border-l-4 border-l-fuzz-magenta">
+            <div className="pixel-box pixel-box-interactive p-5 flex flex-col justify-between space-y-4 border-l-4 border-l-fuzz-purple">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-pixel text-2xl text-fuzz-magenta tracking-wider">FUZZ</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 bg-fuzz-magenta/10 text-fuzz-magenta border border-fuzz-magenta/30">MAGENTA</span>
+                  <span className="font-pixel text-2xl text-fuzz-purple tracking-wider">FUZZ</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 bg-fuzz-purple/10 text-fuzz-purple border border-fuzz-purple/30">PURPLE</span>
                 </div>
                 <div className="text-xs font-mono font-semibold text-[var(--app-ink)]">Discover &amp; Probe</div>
                 <p className="text-xs text-[var(--app-muted)] leading-relaxed">
@@ -301,8 +278,8 @@ export default function HomeClient() {
                 <div className="text-[10px] font-mono text-[var(--app-faint)] uppercase pt-1">Allowed Tools:</div>
                 <div className="flex flex-wrap gap-1">
                   <span className="text-[10px] font-mono bg-bg-dark text-[var(--app-muted)] px-1.5 py-0.5 border border-border-pixel">read</span>
-                  <span className="text-[10px] font-mono bg-bg-dark text-fuzz-magenta px-1.5 py-0.5 border border-fuzz-magenta/40">bash*</span>
-                  <span className="text-[10px] font-mono bg-bg-dark text-fuzz-magenta px-1.5 py-0.5 border border-fuzz-magenta/40">wait</span>
+                  <span className="text-[10px] font-mono bg-bg-dark text-fuzz-purple px-1.5 py-0.5 border border-fuzz-purple/40">bash*</span>
+                  <span className="text-[10px] font-mono bg-bg-dark text-fuzz-purple px-1.5 py-0.5 border border-fuzz-purple/40">wait</span>
                   <span className="text-[10px] font-mono bg-bg-dark text-[var(--app-muted)] px-1.5 py-0.5 border border-border-pixel">grep</span>
                 </div>
               </div>
@@ -336,42 +313,42 @@ export default function HomeClient() {
 
         {/* 02 Simulator */}
         <section id="simulator" className="space-y-6 pt-4 scroll-mt-20">
-          <div className="border-b-2 border-border-pixel pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <h2 className="font-pixel text-2xl sm:text-3xl text-[var(--app-ink)] tracking-wide">02. RUNTIME SIMULATOR &amp; TOOL ADMISSION</h2>
-              <p className="text-xs font-mono text-[var(--app-muted)]">Test how ohgo admits or denies tools below the UI based on Capability Policy.</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono text-[var(--app-muted)]">ACTIVE:</span>
-              <span
-                className="text-xs font-mono font-bold px-2 py-0.5 border"
-                style={{ color: data.color, borderColor: data.color, backgroundColor: `${data.color}20` }}
-              >
-                {workspace}
+          <SectionHead
+            index="02"
+            title="Runtime simulator & tool admission"
+            description="Try how ohgo admits or denies tools below the UI, per capability policy — switch the workspace above and retry the same call."
+            meta={
+              <span className="inline-flex items-center gap-2 normal-case">
+                Active
+                <span className="border px-2 py-0.5 font-mono text-[11px] font-bold" style={{ color: data.color, borderColor: data.color, backgroundColor: `${data.color}20` }}>
+                  {workspace}
+                </span>
               </span>
-            </div>
-          </div>
+            }
+          />
 
           <TerminalSimulator workspace={workspace} onSupQuery={onSupQuery} />
         </section>
 
         {/* 03 Architecture */}
         <section id="architecture" className="space-y-6 pt-4 scroll-mt-20">
-          <div className="border-b-2 border-border-pixel pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <h2 className="font-pixel text-2xl sm:text-3xl text-[var(--app-ink)] tracking-wide">03. ARCHITECTURE &amp; ARTIFACT HANDOFFS</h2>
-              <p className="text-xs font-mono text-[var(--app-muted)]">Cross-workspace workflows communicate using structured artifacts—never conversation inheritance.</p>
-            </div>
-          </div>
+          <SectionHead
+            index="03"
+            title="Architecture & artifact handoffs"
+            description="Cross-workspace workflows communicate using structured artifacts — never conversation inheritance."
+            meta="Audit → change → verify"
+          />
           <ArchFlow />
         </section>
 
         {/* 04 Invariants (continuous horizontal marquee) */}
         <section id="invariants" className="space-y-6 pt-4 pb-8 scroll-mt-20">
-          <div className="border-b-2 border-border-pixel pb-3">
-            <h2 className="font-pixel text-2xl sm:text-3xl text-[var(--app-ink)] tracking-wide">04. CORE ARCHITECTURAL INVARIANTS</h2>
-            <p className="text-xs font-mono text-[var(--app-muted)]">Non-negotiable rules governing runtime authority, sessions, and persistence.</p>
-          </div>
+          <SectionHead
+            index="04"
+            title="Core invariants"
+            description="Non-negotiable rules governing runtime authority, sessions and persistence. The runtime enforces these below the model, every call."
+            meta="7 invariants"
+          />
 
           <div className="invariant-marquee" aria-label="Core architectural invariants">
             <div className="invariant-marquee-track">
@@ -379,11 +356,11 @@ export default function HomeClient() {
                 <div key={dup} className="invariant-marquee-group" aria-hidden={dup === 1 ? "true" : undefined}>
                   {[
                     { t: "THREE AUTHORITIES", tag: "RUNTIME", cls: "text-ask-teal", b: "Exactly three workspaces (ask, fuzz, build). BUILD is the sole mutation authority; ask and fuzz can never mutate. Plan, review, debug, test, and research are activities inside one, never a fourth workspace." },
-                    { t: "MODEL INPUT, NOT AUTHORITY", tag: "POLICY", cls: "text-fuzz-magenta", b: "Model output is untrusted input. The per-call capability gate enforces boundaries below the UI regardless of model intent or prompts; delegation only narrows authority." },
+                    { t: "MODEL INPUT, NOT AUTHORITY", tag: "POLICY", cls: "text-fuzz-purple", b: "Model output is untrusted input. The per-call capability gate enforces boundaries below the UI regardless of model intent or prompts; delegation only narrows authority." },
                     { t: "EPHEMERAL $SUP", tag: "SUPPORT", cls: "text-build-blue", b: "$sup runs on the SUP role with no tools, no repository context, and no agent loop. It is never persisted, never enters main history, and is never an automatic escalation path." },
                     { t: "SESSION TRUTH", tag: "PERSISTENCE", cls: "text-pixel-green", b: "Transcripts live in pure-Go SQLite at ~/.ohgo/sessions.db. A resumed session restores its own workspace, project, and effective model snapshot; unknown stays unknown." },
                     { t: "PROJECT IDENTITY", tag: "METADATA", cls: "text-pixel-amber", b: "<root>/.ohgo/project.yml is the stable project identity. Session storage stays machine-global and authoritative; project metadata never duplicates it." },
-                    { t: "DETERMINISTIC ROUTING", tag: "AUTHORITY", cls: "text-fuzz-magenta", b: "Each turn is classified READ / EXECUTE / INVESTIGATE by a deterministic, model-free classifier plus intent grounding. Ambiguity resolves downward; crossing ASK is always a human decision." },
+                    { t: "DETERMINISTIC ROUTING", tag: "AUTHORITY", cls: "text-fuzz-purple", b: "Each turn is classified READ / EXECUTE / INVESTIGATE by a deterministic, model-free classifier plus intent grounding. Ambiguity resolves downward; crossing ASK is always a human decision." },
                     { t: "AUDIT-FIRST SEAMS", tag: "ENGINE", cls: "text-[var(--app-muted)]", b: "Changes occur only at defined seams through audit, minimal change, and verification. Completion is decided from observed evidence, never from the model stopping." },
                   ].map((c) => (
                     <div key={`${dup}-${c.t}`} className="pixel-box p-4 bg-panel-dark space-y-2 invariant-marquee-item font-mono text-xs">
@@ -402,10 +379,12 @@ export default function HomeClient() {
 
         {/* 05 Intent-aware turns & completion (compact) */}
         <section id="intent" className="space-y-6 pt-4 pb-8 scroll-mt-20">
-          <div className="border-b-2 border-border-pixel pb-3">
-            <h2 className="font-pixel text-2xl sm:text-3xl text-[var(--app-ink)] tracking-wide">05. INTENT-AWARE TURNS &amp; COMPLETION</h2>
-            <p className="text-xs font-mono text-[var(--app-muted)]">Authority is derived per turn; completion is a state transition, not a stop reason.</p>
-          </div>
+          <SectionHead
+            index="05"
+            title="Intent-aware turns & completion"
+            description="Authority is derived per turn; completion is a state transition decided from evidence, not a stop reason."
+            meta="Exit 0 · 2 · 3 · 1 · 130"
+          />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="pixel-box p-5 bg-panel-dark space-y-2">
               <div className="text-xs font-mono text-[var(--app-faint)] uppercase tracking-wider">Transition matrix</div>
@@ -456,20 +435,7 @@ export default function HomeClient() {
         <Providers />
       </main>
 
-      <footer className="border-t-2 border-border-pixel bg-panel-dark py-6 text-xs font-mono text-[var(--app-faint)]">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div className="flex flex-col sm:flex-row items-center gap-2">
-            <a href="https://pizenlabs.dev" target="_blank" rel="noreferrer" className="hover:text-[var(--app-ink)] transition-colors">© PizenLabs</a>
-            <span className="hidden sm:inline">·</span>
-            <span>LICENSE: Apache-2.0</span>
-          </div>
-          <div className="flex space-x-4">
-            <span>ASK: Teal</span>
-            <span>FUZZ: Magenta</span>
-            <span>BUILD: Blue</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {supOpen && <SupModal open={supOpen} initialQuery={supQuery} onClose={closeSup} />}
     </div>

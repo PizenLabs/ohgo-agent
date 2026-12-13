@@ -3,7 +3,7 @@ import type { WorkspaceKey } from "./workspace";
 export interface TerminalLine {
   id: number;
   html: string;
-  tone: "gray" | "teal" | "red" | "green" | "magenta" | "amber" | "white";
+  tone: "gray" | "teal" | "red" | "green" | "purple" | "amber" | "white";
 }
 
 /**
@@ -42,7 +42,7 @@ export function evaluateCommand(
       echo,
       {
         id: nextId(),
-        html: `Available Commands &amp; Tools:<br/>- <span class="text-ask-teal">read / glob / grep / ls</span> : Read &amp; search (ASK, FUZZ, BUILD)<br/>- <span class="text-ask-teal">symbols / graph / refs / structure</span> : Repository intelligence<br/>- <span class="text-fuzz-magenta">bash / check / verify</span> : Execute (FUZZ, BUILD; mutation needs BUILD)<br/>- <span class="text-build-blue">edit / write / delete</span> : Mutate (BUILD ONLY)<br/>- <span class="text-pixel-amber">$sup &lt;query&gt;</span> : Ephemeral support`,
+        html: `Available Commands &amp; Tools:<br/>- <span class="text-ask-teal">read / glob / grep / ls</span> : Read &amp; search (ASK, FUZZ, BUILD)<br/>- <span class="text-ask-teal">symbols / graph / refs / structure</span> : Repository intelligence<br/>- <span class="text-fuzz-purple">bash / check / verify</span> : Execute (FUZZ, BUILD; mutation needs BUILD)<br/>- <span class="text-build-blue">edit / write / delete</span> : Mutate (BUILD ONLY)<br/>- <span class="text-pixel-amber">$sup &lt;query&gt;</span> : Ephemeral support`,
         tone: "gray",
       },
     ];
@@ -105,8 +105,8 @@ export function evaluateCommand(
       echo,
       {
         id: nextId(),
-        html: `<span class="text-fuzz-magenta font-bold">[ADMITTED &amp; EXECUTED]</span> tool=bash command="${esc(cmd)}"<br/><span class="text-gray-300">⊢ PASS: 18 tests, 0 failures. No repo mutation.</span>`,
-        tone: "magenta",
+        html: `<span class="text-fuzz-purple font-bold">[ADMITTED &amp; EXECUTED]</span> tool=bash command="${esc(cmd)}"<br/><span class="text-gray-300">⊢ PASS: 18 tests, 0 failures. No repo mutation.</span>`,
+        tone: "purple",
       },
     ];
   }

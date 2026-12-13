@@ -28,11 +28,11 @@ export const WORKSPACE_DATA: Record<WorkspaceKey, WorkspaceData> = {
     headerWs: "ask",
   },
   FUZZ: {
-    color: "#f43f5e",
+    color: "#a855f7",
     name: "FUZZ",
     title: "FUZZ [EXPLORE/TEST]",
     mutation: "EXECUTE YES / MUTATE NO",
-    colorName: "Magenta (#f43f5e)",
+    colorName: "Purple (#a855f7)",
     statusTitle: "ohgo BLOB — FUZZ MODE",
     statusDesc:
       "Executing tests, probing edge cases & hunting bugs. Mutation strictly blocked.",
@@ -41,11 +41,11 @@ export const WORKSPACE_DATA: Record<WorkspaceKey, WorkspaceData> = {
     headerWs: "fuzz",
   },
   BUILD: {
-    color: "#3b82f6",
+    color: "#5b9cf5",
     name: "BUILD",
     title: "BUILD [MUTATE]",
     mutation: "ALLOWED ✓",
-    colorName: "Blue (#3b82f6)",
+    colorName: "Blue (#5b9cf5)",
     statusTitle: "ohgo BLOB — BUILD MODE",
     statusDesc:
       "Full repository mutation authority active. Modifying files & running verifications.",

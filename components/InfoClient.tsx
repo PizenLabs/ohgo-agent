@@ -2,8 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import LogoBrand from "./LogoBrand";
-import ThemeToggle from "./ThemeToggle";
+import { SiteHeader, SiteFooter } from "./SiteChrome";
 import { DOC_SECTIONS, RUNTIME_VERSION, type DocSection } from "@/lib/docs";
 import { copyText } from "@/lib/clipboard";
 
@@ -17,6 +16,10 @@ const GROUPS: { label: string; ids: string[] }[] = [
   { label: "Reference", ids: ["tools", "commands", "terminal", "configuration"] },
   { label: "Advanced", ids: ["sessions", "models", "security", "sup"] },
 ];
+
+const GROUP_OF: Record<string, string> = Object.fromEntries(
+  GROUPS.flatMap((g) => g.ids.map((id) => [id, g.label])),
+);
 
 const SUMMARY: Record<string, string> = {
   overview: "What ohgo is, and the three promises it makes on every run.",
@@ -65,9 +68,10 @@ function CopyBlock({ code }: { code: string }) {
   return (
     <figure className="docs-codeblock">
       <figcaption className="docs-codeblock-head">
-        <span aria-hidden>⌘</span> shell · {lines} line{lines === 1 ? "" : "s"}
+        <span className="docs-code-squares" aria-hidden><i /><i /><i /></span>
+        <span>shell</span><span aria-hidden>·</span><span>{lines} line{lines === 1 ? "" : "s"}</span>
         <button type="button" onClick={onCopy} className="docs-copy-btn" aria-live="polite">
-          {copied ? "✓ copied" : "copy"}
+          {copied ? "Copied ✓" : "Copy"}
         </button>
       </figcaption>
       <pre tabIndex={0} aria-label="Code block"><code>{code}</code></pre>
@@ -76,17 +80,19 @@ function CopyBlock({ code }: { code: string }) {
 }
 
 function SectionArticle({ s, index }: { s: DocSection; index: number }) {
+  const summary = SUMMARY[s.id];
   return (
     <article id={s.id} className="docs-section" aria-labelledby={`${s.id}-title`}>
       <header className="docs-section-head">
         <div className="docs-section-meta">
-          <span className="docs-section-num">{String(index + 1).padStart(2, "0")}</span>
-          <span className="docs-section-kicker">{SUMMARY[s.id] ?? ""}</span>
+          <span className="docs-section-num" aria-hidden>{String(index + 1).padStart(2, "0")}</span>
+          <span className="docs-section-kicker">{GROUP_OF[s.id] ?? "Reference"} · §{String(index + 1).padStart(2, "0")}</span>
         </div>
         <h2 id={`${s.id}-title`} tabIndex={-1}>
           <a href={`#${s.id}`} className="docs-anchor" aria-label={`Link to ${s.title}`}>#</a>
           {s.title}
         </h2>
+        {summary && <p className="docs-section-summary">{summary}</p>}
       </header>
       <ol className="docs-prose" style={{ listStyle: "none" }}>
         {s.body.map((p, i) => <li key={i}><p><Rich text={p} /></p></li>)}
@@ -112,7 +118,7 @@ function SectionArticle({ s, index }: { s: DocSection; index: number }) {
         </div>
       )}
       {s.code && <CopyBlock code={s.code} />}
-      <a href="#documentation" className="docs-backtop">↑ back to contents</a>
+      <a href="#documentation" className="docs-backtop">↑ Contents</a>
     </article>
   );
 }
@@ -199,53 +205,63 @@ export default function InfoClient() {
       <div className="scanlines" aria-hidden />
       <div className="docs-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden />
 
-      <header className="border-b-2 border-border-pixel bg-panel-dark/90 sticky top-0 z-40 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-2 sm:gap-x-3 gap-y-1.5">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <LogoBrand variant="mini" accent="#2dd4bf" />
-            <Link href="/" className="font-pixel text-xl sm:text-2xl tracking-wider text-[var(--app-ink)] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap" aria-label="ohgo home">
-              <span className="brand-word" aria-hidden><span>o</span><span>h</span><span>g</span><span>o</span></span>
-              <span className="hidden sm:inline text-xs font-mono px-1.5 py-0.5 bg-border-pixel/50 text-[var(--app-faint)] border border-gray-600">v{RUNTIME_VERSION}</span>
-            </Link>
-          </div>
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-mono" aria-label="Sections">
-            <Link href="/" className="docs-topnav">HOME</Link>
-            <a href="#documentation" className="docs-topnav" aria-current="page">DOCUMENTATION</a>
-            <Link href="/changelog" className="docs-topnav">CHANGELOG</Link>
-          </nav>
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
-            <ThemeToggle />
-            <button onClick={toggleMotion} aria-pressed={motionOn} title="Toggle brand motion" className="pixel-btn h-9 text-xs !px-2.5">
-              MOTION<span className="hidden sm:inline">: {motionOn ? "ON" : "OFF"}</span>
-            </button>
-            <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer" aria-label="ohgo on GitHub" className="pixel-btn h-9 text-xs !px-2.5">
-              <span className="sm:hidden">GH</span><span className="hidden sm:inline">GITHUB</span>
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader
+        nav={[
+          { label: "Home", href: "/" },
+          { label: "Documentation", href: "#documentation", external: true, active: true },
+          { label: "Changelog", href: "/changelog" },
+        ]}
+        motionToggle={{ on: motionOn, onToggle: toggleMotion }}
+      />
 
       <main className="flex-grow w-full max-w-7xl mx-auto px-3 sm:px-4 pb-16">
         {/* Hero */}
         <section className="docs-hero">
-          <p className="docs-eyebrow"><span className="docs-dot" aria-hidden /> DOCUMENTATION · OHGO v{RUNTIME_VERSION} · PRE-1.0</p>
-          <h1 className="font-pixel docs-hero-title">Documentation</h1>
-          <p className="docs-hero-lede">
-            Everything you need to run ohgo well: install it, understand its authority model,
-            choose models, and know exactly what a finished run is allowed to claim.
-            Browse top to bottom, or search — every section is deep-linkable.
-          </p>
-          <ul className="docs-quicklinks">
-            <li><a href="#install">Install ohgo →</a></li>
-            <li><a href="#workspaces">Authority model →</a></li>
-            <li><a href="#commands">Slash commands →</a></li>
-            <li><a href="#security">Security model →</a></li>
-          </ul>
-          <ol className="docs-steps" aria-label="Start here">
-            <li><strong>1 · Install</strong><span>One binary, verified checksum.</span></li>
-            <li><strong>2 · Connect a provider</strong><span><code className="docs-code-inline">ohgo doctor</code> checks credentials.</span></li>
-            <li><strong>3 · Pick a workspace</strong><span>ask → fuzz → build, authority only grows by hand.</span></li>
-          </ol>
+          <div className="docs-hero-grid">
+            <div>
+              <p className="docs-eyebrow"><span className="px-dot" aria-hidden /> Documentation · ohgo v{RUNTIME_VERSION}</p>
+              <h1 className="docs-hero-title">Documentation</h1>
+              <p className="docs-hero-lede">
+                Everything you need to run ohgo well: install the single binary, understand its{" "}
+                <strong>ask / fuzz / build</strong> authority model, choose a model, and know exactly
+                what a finished run is allowed to claim. Every section is deep-linkable — press{" "}
+                <span className="kbd">/</span> to search.
+              </p>
+              <ul className="docs-quicklinks">
+                <li><a href="#install">Install ohgo →</a></li>
+                <li><a href="#workspaces">Authority model</a></li>
+                <li><a href="#commands">Slash commands</a></li>
+                <li><a href="#security">Security model</a></li>
+              </ul>
+            </div>
+            <aside className="docs-start pixel-corners" aria-label="Start here">
+              <div className="docs-start-head">
+                <span>Start here — 3 steps</span>
+                <span className="docs-code-squares" aria-hidden><i /><i /><i /></span>
+              </div>
+              <ol className="docs-steps">
+                <li>
+                  <span className="docs-step-num" aria-hidden>1</span>
+                  <div><strong>Install</strong><span>One static binary, SHA-256 verified before it lands.</span></div>
+                </li>
+                <li>
+                  <span className="docs-step-num" aria-hidden>2</span>
+                  <div><strong>Connect a provider</strong><span><code className="docs-code-inline">ohgo doctor</code> checks credentials — no silent fallback.</span></div>
+                </li>
+                <li>
+                  <span className="docs-step-num" aria-hidden>3</span>
+                  <div><strong>Pick a workspace</strong><span>ask → fuzz → build. Authority only grows by your hand.</span></div>
+                </li>
+              </ol>
+              <div className="pixel-strip" aria-hidden />
+            </aside>
+          </div>
+          <dl className="docs-specs">
+            <div><dt>Runtime</dt><dd>v{RUNTIME_VERSION} · single binary</dd></div>
+            <div><dt>Sections</dt><dd>{DOC_SECTIONS.length} · 4 groups</dd></div>
+            <div><dt>Workspaces</dt><dd className="font-mono text-[12px]">ask / fuzz / build</dd></div>
+            <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+          </dl>
         </section>
 
         {/* Toolbar: search + mobile contents */}
@@ -253,11 +269,12 @@ export default function InfoClient() {
           <label className="docs-search">
             <span aria-hidden>⌕</span>
             <input ref={searchRef} type="search" value={query} onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search the docs…  ( / )" aria-label="Search documentation" />
+              placeholder="Search documentation…" aria-label="Search documentation" />
+            {!query && <span className="kbd" aria-hidden>/</span>}
             {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search">✕</button>}
           </label>
           <span className="docs-search-status" role="status">
-            {q ? `${matches.size} of ${DOC_SECTIONS.length} sections match “${query.trim()}”` : `${DOC_SECTIONS.length} sections · reading ${DOC_SECTIONS[idx]?.title ?? ""}`}
+            {q ? `${matches.size} of ${DOC_SECTIONS.length} sections match “${query.trim()}”` : `§${String(idx + 1).padStart(2, "0")} of ${DOC_SECTIONS.length} — ${DOC_SECTIONS[idx]?.title ?? ""}`}
           </span>
           <details className="docs-mobile-toc">
             <summary>Contents ▾</summary>
@@ -281,7 +298,8 @@ export default function InfoClient() {
               )}
             </nav>
             <div className="docs-side-foot">
-              <p>Source of truth: <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer">PizenLabs/ohgo</a> at v{RUNTIME_VERSION}.</p>
+              <p><span className="font-mono text-[10px] font-bold tracking-[0.13em] text-[var(--app-faint)] uppercase">Source of truth</span><br />
+              PizenLabs/ohgo at v{RUNTIME_VERSION} — <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer">github.com/PizenLabs/ohgo</a></p>
               <p><Link href="/changelog">Release history →</Link></p>
             </div>
           </aside>
@@ -300,10 +318,10 @@ export default function InfoClient() {
             {q === "" && (
               <nav className="docs-pager" aria-label="Previous and next section">
                 {prev
-                  ? <a href={`#${prev.id}`} className="docs-pager-card"><span>← Previous</span><strong>{prev.title}</strong></a>
+                  ? <a href={`#${prev.id}`} className="docs-pager-card"><span>← Previous section</span><strong>{prev.title}</strong></a>
                   : <span className="docs-pager-card is-empty" aria-hidden />}
                 {next
-                  ? <a href={`#${next.id}`} className="docs-pager-card is-next"><span>Next →</span><strong>{next.title}</strong></a>
+                  ? <a href={`#${next.id}`} className="docs-pager-card is-next"><span>Next section →</span><strong>{next.title}</strong></a>
                   : <span className="docs-pager-card is-empty" aria-hidden />}
               </nav>
             )}
@@ -311,15 +329,7 @@ export default function InfoClient() {
         </div>
       </main>
 
-      <footer className="docs-footer">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
-          <p>© PizenLabs · License: Apache-2.0 · Runtime v{RUNTIME_VERSION}</p>
-          <nav aria-label="Footer" className="flex gap-4">
-            <Link href="/">Home</Link><Link href="/changelog">Changelog</Link>
-            <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer">GitHub ↗</a>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter showWorkspaces={false} />
     </div>
   );
 }
