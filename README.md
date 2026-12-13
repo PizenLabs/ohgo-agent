@@ -17,7 +17,7 @@ npm run build    # static export (GitHub Pages base path aware)
 - `app/layout.tsx` — root layout, `next/font` (VT323, JetBrains Mono), theme/motion bootstrap
 - `app/globals.css` — Tailwind v4 theme tokens + pixel/scanline styles
 - `app/page.tsx` — home route (Server Component shell)
-- `app/docs/page.tsx`, `app/info/page.tsx`, `app/information/page.tsx`, `app/about/page.tsx` — documentation routes (`InfoClient`)
+- `app/docs/page.tsx` — documentation route (`InfoClient`)
 - `app/changelog/page.tsx` — release history route (`ChangelogClient`)
 - `lib/docs.ts` — **canonical documentation content**: sections, tables, command blocks
 - `lib/install.ts` — install commands copied verbatim from the upstream README
