@@ -301,6 +301,7 @@ export default function InfoClient() {
               <p><span className="font-mono text-[10px] font-bold tracking-[0.13em] text-[var(--app-faint)] uppercase">Source of truth</span><br />
               PizenLabs/ohgo at v{RUNTIME_VERSION} — <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer">github.com/PizenLabs/ohgo</a></p>
               <p><Link href="/changelog">Release history →</Link></p>
+              <p>Community — <a href="https://discord.gg/U3ne6GqR4R" target="_blank" rel="noreferrer">Join Discord</a></p>
             </div>
           </aside>
 
