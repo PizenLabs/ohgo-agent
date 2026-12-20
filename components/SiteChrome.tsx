@@ -102,7 +102,7 @@ export function SiteHeader({ accent = "#2dd4bf", nav = [], children, motionToggl
             <span className="hidden sm:inline">GitHub</span>
           </a>
           <a
-            href="https://discord.gg/7T9tG2RF9"
+            href="https://discord.gg/U3ne6GqR4R"
             target="_blank"
             rel="noreferrer"
             aria-label="ohgo on Discord"
@@ -141,7 +141,7 @@ export function SiteFooter({ showWorkspaces = true }: { showWorkspaces?: boolean
           <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer" className="transition-colors hover:text-[var(--app-ink)]">
             GitHub ↗
           </a>
-          <a href="https://discord.gg/7T9tG2RF9" target="_blank" rel="noreferrer" className="transition-colors hover:text-[var(--app-ink)]">
+          <a href="https://discord.gg/U3ne6GqR4R" target="_blank" rel="noreferrer" className="transition-colors hover:text-[var(--app-ink)]">
             Discord ↗
           </a>
         </nav>
