@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import LogoBrand from "./LogoBrand";
 import ThemeToggle from "./ThemeToggle";
 import { RUNTIME_VERSION } from "@/lib/docs";
@@ -31,8 +31,19 @@ interface SiteHeaderProps {
  * from a single source (RUNTIME_VERSION in lib/docs.ts).
  */
 export function SiteHeader({ accent = "#2dd4bf", nav = [], children, motionToggle }: SiteHeaderProps) {
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const setH = () => root.style.setProperty("--site-header-height", `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    setH();
+    const ro = new ResizeObserver(setH);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-bg)_88%,transparent)] backdrop-blur-md">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-bg)_88%,transparent)] backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2.5 sm:px-4">
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <LogoBrand variant="mini" accent={accent} />

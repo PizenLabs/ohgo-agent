@@ -129,6 +129,18 @@ export default function InfoClient() {
   const [activeId, setActiveId] = useState(DOC_SECTIONS[0].id);
   const [progress, setProgress] = useState(0);
   const searchRef = useRef<HTMLInputElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = toolbarRef.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const setH = () => root.style.setProperty("--docs-toolbar-height", `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    setH();
+    const ro = new ResizeObserver(setH);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => { setMotionOn(document.documentElement.dataset.motion !== "off"); }, []);
 
@@ -265,7 +277,7 @@ export default function InfoClient() {
         </section>
 
         {/* Toolbar: search + mobile contents */}
-        <div className="docs-toolbar" id="documentation">
+        <div className="docs-toolbar" id="documentation" ref={toolbarRef}>
           <label className="docs-search">
             <span aria-hidden>⌕</span>
             <input ref={searchRef} type="search" value={query} onChange={(e) => setQuery(e.target.value)}
