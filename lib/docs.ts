@@ -6,7 +6,7 @@
  * verifiable; do not restate a roadmap item as an implemented feature.
  */
 
-export const RUNTIME_VERSION = "0.1.4";
+export const RUNTIME_VERSION = "0.1.8";
 
 export interface DocTable {
   head: string[];
@@ -55,7 +55,7 @@ ohgo             # interactive full-screen session; --no-tui for the line REPL`,
 curl -fsSL https://raw.githubusercontent.com/PizenLabs/ohgo/main/install.sh | sh
 
 # pin a release or choose a prefix
-curl -fsSL https://raw.githubusercontent.com/PizenLabs/ohgo/main/install.sh | OHGO_VERSION=v0.1.4 sh
+curl -fsSL https://raw.githubusercontent.com/PizenLabs/ohgo/main/install.sh | OHGO_VERSION=v0.1.8 sh
 curl -fsSL https://raw.githubusercontent.com/PizenLabs/ohgo/main/install.sh | PREFIX="$HOME/bin" sh
 
 # Go 1.27+
