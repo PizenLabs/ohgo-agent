@@ -5,6 +5,22 @@ import { SiteHeader, SiteFooter, SectionHead } from "./SiteChrome";
 
 const CHANGELOG = [
   {
+    version: "v0.1.8",
+    date: "2026-12-10",
+    tag: "RUNTIME",
+    items: [
+      "A model-authored todo list no longer gates publication or completion — the durable task completes from its objective, observed evidence, and verification.",
+      "prepare_answer accepts the common provider wire shape where claims and limitations arrive as a JSON-encoded array string.",
+      "The correction action allowance is a fixed evidence-repair window, so plan size no longer changes how much repair a run may perform.",
+      "An interface method selector (refs symbol=Saver.Save) resolves to its interface type instead of reporting an absent symbol, and an honest UNKNOWN facet completes after evidence elision, compaction, or a bounded projection.",
+      "A relationship facet becomes UNRESOLVED rather than MISSING when refs and a structural view both find the target but cannot bind an edge.",
+      "A tool batch that contains a mutation diff opens by default, and expanding or collapsing it keeps the diff's add/delete tints and syntax colours.",
+      "A refused prepare_answer plan counts toward its own bounded attempts and then withdraws the plan tool, so the run reaches publication review instead of stalling.",
+      "Line-count audits recognize html, css, scss, sass, less, svg, and xml coordinates, and an unscoped total is reported as unscoped instead of borrowing the next file.",
+      "OpenCode Go models whose native API is OpenAI Responses stream through the native Responses endpoint, so tool results no longer arrive empty.",
+    ],
+  },
+  {
     version: "v1.0.0",
     date: "2026-10-22",
     tag: "INITIAL",
@@ -66,13 +82,14 @@ export default function ChangelogClient() {
         <section className="space-y-3 pt-4">
           <div className="inline-flex items-center gap-2 border border-[var(--app-border)] bg-[var(--app-panel)] px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--app-muted)] uppercase shadow-[2px_2px_0_var(--app-shadow)]">
             <span className="px-dot" aria-hidden />
-            <span>Changelog · this site</span>
+            <span>Changelog · site + runtime</span>
           </div>
           <h1 className="font-pixel text-5xl leading-none tracking-wide text-[var(--app-ink)] sm:text-6xl">
             Changelog
           </h1>
           <p className="max-w-2xl text-[15px] leading-[1.8] text-[var(--app-muted)]">
-            Latest changes to this site, newest first. Runtime releases themselves are tracked in the{" "}
+            Latest changes to this site and to the runtime release it documents, newest first. The complete runtime
+            history is tracked in the{" "}
             <a
               href="https://github.com/PizenLabs/ohgo/blob/main/CHANGELOG.md"
               target="_blank"
@@ -86,7 +103,7 @@ export default function ChangelogClient() {
         </section>
 
         <section className="space-y-6 pt-4">
-          <SectionHead index="01" title="Releases" description="Site releases, newest first. Runtime versioning lives upstream." meta={`${CHANGELOG.length} entries`} />
+          <SectionHead index="01" title="Releases" description="Newest first: the runtime release and this site's own releases. Full runtime versioning lives upstream." meta={`${CHANGELOG.length} entries`} />
 
           <div className="relative space-y-5 border-l border-dashed border-[var(--app-border-strong)] pl-5 sm:pl-8">
             {CHANGELOG.map((entry) => (
