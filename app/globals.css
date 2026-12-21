@@ -36,6 +36,10 @@
   --app-grid: rgba(147, 178, 219, 0.055);
   --app-code-bg: #080c11;
   --active-accent: #2dd4bf;
+  /* Live-measured by SiteHeader / docs toolbar (ResizeObserver);
+     defaults match the measured desktop chrome so first paint aligns. */
+  --site-header-height: 77px;
+  --docs-toolbar-height: 65px;
   color-scheme: dark;
 }
 
@@ -902,7 +906,8 @@ html[data-motion="off"] .invariant-marquee-track { animation: none; }
 .docs-specs dt { font-family: var(--font-mono2), monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--app-faint); display: flex; align-items: center; gap: 0.45rem; }
 .docs-specs dt::before { content: ""; width: 6px; height: 6px; background: var(--active-accent); flex: none; }
 .docs-specs dd { margin: 0.3rem 0 0; font-size: 13px; font-weight: 600; color: var(--app-ink); }
-.docs-toolbar { position: sticky; top: 56px; z-index: 30; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 0 -0.75rem; padding: 0.8rem 0.75rem; background: color-mix(in srgb, var(--app-bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--app-border); scroll-margin-top: 64px; }
+.docs-toolbar { position: sticky; top: var(--site-header-height, 77px); z-index: 30; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 0 -0.75rem; padding: 0.8rem 0.75rem; background: color-mix(in srgb, var(--app-bg) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--app-border-strong); box-shadow: 0 1px 0 var(--app-shadow); scroll-margin-top: calc(var(--site-header-height, 77px) + 0.5rem); }
+@media (min-width: 640px) { .docs-toolbar { margin-inline: -1rem; padding-inline: 1rem; } }
 .docs-search { display: flex; align-items: center; gap: 0.55rem; flex: 1 1 280px; max-width: 30rem; border: 1px solid var(--app-border-strong); background: var(--app-panel); padding: 0.5rem 0.65rem; color: var(--app-faint); box-shadow: 2px 2px 0 var(--app-shadow); transition: border-color 0.15s ease; }
 .docs-search:focus-within { border-color: var(--active-accent); }
 .docs-search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--app-ink); font-family: var(--font-sans); font-size: 14px; }
