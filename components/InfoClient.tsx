@@ -221,6 +221,7 @@ export default function InfoClient() {
         nav={[
           { label: "Home", href: "/" },
           { label: "Documentation", href: "#documentation", external: true, active: true },
+          { label: "Q&A", href: "/qa" },
           { label: "Changelog", href: "/changelog" },
         ]}
         motionToggle={{ on: motionOn, onToggle: toggleMotion }}

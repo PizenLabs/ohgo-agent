@@ -19,6 +19,16 @@ function ThemeToggle() {
     document.documentElement.dataset.theme = initial;
     setTheme(initial);
   }, []);
+  /* Desktop bar and mobile menu panel each mount an instance; the hidden
+     one must not go stale when the visible one toggles (or vice versa). */
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      const t = document.documentElement.dataset.theme;
+      if (t === "light" || t === "dark") setTheme(t);
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, []);
 
   const toggle = useCallback(() => {
     setTheme((t) => {

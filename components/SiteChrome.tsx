@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import LogoBrand from "./LogoBrand";
 import ThemeToggle from "./ThemeToggle";
 import { RUNTIME_VERSION } from "@/lib/docs";
@@ -42,9 +42,26 @@ export function SiteHeader({ accent = "#2dd4bf", nav = [], children, motionToggl
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  /* Mobile / iPad (<lg): nav + actions collapse into one disclosure button
+     instead of squeezing the bar. Panel is absolute so the measured
+     --site-header-height (scroll margins) never changes when it opens. */
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
   return (
     <header ref={headerRef} className="sticky top-0 z-40 border-b border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-bg)_88%,transparent)] backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2.5 sm:px-4">
+      <div className="mx-auto flex max-w-7xl items-center gap-x-3 px-3 py-2.5 sm:px-4">
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <LogoBrand variant="mini" accent={accent} />
           <Link
@@ -85,7 +102,7 @@ export function SiteHeader({ accent = "#2dd4bf", nav = [], children, motionToggl
           )}
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="ml-auto hidden shrink-0 items-center gap-1.5 sm:gap-2 lg:flex">
           {children}
           <ThemeToggle />
           {motionToggle && (
@@ -126,8 +143,82 @@ export function SiteHeader({ accent = "#2dd4bf", nav = [], children, motionToggl
             <span className="hidden sm:inline">Discord</span>
           </a>
         </div>
+        <button
+          ref={menuButtonRef}
+          type="button"
+          className="pixel-btn ml-auto h-9 shrink-0 !px-2.5 lg:hidden"
+          aria-expanded={menuOpen}
+          aria-controls={menuId}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          <span aria-hidden>{menuOpen ? "✕" : "≡"}</span>
+          <span aria-hidden>Menu</span>
+        </button>
       </div>
       <div className="pixel-strip" aria-hidden />
+      {menuOpen && (
+        <div
+          id={menuId}
+          className="absolute inset-x-0 top-full border-b border-[var(--app-border-strong)] bg-[color-mix(in_srgb,var(--app-panel)_97%,transparent)] shadow-[0_10px_24px_var(--app-shadow)] backdrop-blur-md lg:hidden"
+          onClickCapture={(e) => {
+            const t = (e.target as HTMLElement).closest("a, button");
+            /* Toggles (aria-pressed: theme/motion) keep the menu open;
+               navigation and page actions close it. */
+            if (t && !t.hasAttribute("aria-pressed")) setMenuOpen(false);
+          }}
+        >
+          <div className="mx-auto max-w-7xl px-3 py-3 sm:px-4">
+            <nav aria-label="Sections">
+              <ul className="flex flex-col">
+                {nav.map((item) => (
+                  <li key={item.label} className="border-b border-dashed border-[var(--app-border)] last:border-b-0">
+                    {item.external ? (
+                      <a
+                        href={item.href}
+                        aria-current={item.active ? "page" : undefined}
+                        className={`block py-2.5 font-mono text-[12px] font-bold tracking-[0.08em] uppercase transition-colors hover:text-[var(--active-accent)] ${item.active ? "text-[var(--active-accent)]" : "text-[var(--app-muted)]"}`}
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        aria-current={item.active ? "page" : undefined}
+                        className={`block py-2.5 font-mono text-[12px] font-bold tracking-[0.08em] uppercase transition-colors hover:text-[var(--active-accent)] ${item.active ? "text-[var(--active-accent)]" : "text-[var(--app-muted)]"}`}
+                      >
+                        {item.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--app-border)] pt-3 sm:gap-2">
+              {children}
+              <ThemeToggle />
+              {motionToggle && (
+                <button
+                  type="button"
+                  onClick={motionToggle.onToggle}
+                  aria-pressed={motionToggle.on}
+                  title="Toggle brand motion (overrides OS reduced-motion)"
+                  className="pixel-btn h-9 !px-2.5"
+                >
+                  Motion<span className="hidden sm:inline">: {motionToggle.on ? "On" : "Off"}</span>
+                </button>
+              )}
+              <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer" aria-label="ohgo on GitHub" className="pixel-btn h-9 !px-2.5">
+                GitHub ↗
+              </a>
+              <a href="https://discord.gg/U3ne6GqR4R" target="_blank" rel="noreferrer" aria-label="ohgo on Discord" className="pixel-btn h-9 !px-2.5">
+                Discord ↗
+              </a>
+            </div>
+          </div>
+          <div className="pixel-strip" aria-hidden />
+        </div>
+      )}
     </header>
   );
 }
@@ -148,6 +239,7 @@ export function SiteFooter({ showWorkspaces = true }: { showWorkspaces?: boolean
         <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
           <Link href="/" className="transition-colors hover:text-[var(--app-ink)]">Home</Link>
           <Link href="/docs" className="transition-colors hover:text-[var(--app-ink)]">Documentation</Link>
+          <Link href="/qa" className="transition-colors hover:text-[var(--app-ink)]">Q&A</Link>
           <Link href="/changelog" className="transition-colors hover:text-[var(--app-ink)]">Changelog</Link>
           <a href="https://github.com/PizenLabs/ohgo" target="_blank" rel="noreferrer" className="transition-colors hover:text-[var(--app-ink)]">
             GitHub ↗

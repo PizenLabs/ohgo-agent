@@ -10,6 +10,7 @@ import ArchFlow from "./ArchFlow";
 import Providers from "./Providers";
 import LogoBrand from "./LogoBrand";
 import { SiteHeader, SiteFooter, SectionHead } from "./SiteChrome";
+import { QA_COUNT, qaFeatured } from "@/lib/qa";
 
 // Code-split: modal JS excluded from initial bundle, loaded on first open.
 const SupModal = dynamic(() => import("./SupModal"), { ssr: false });
@@ -99,6 +100,9 @@ export default function HomeClient() {
         </button>
         <Link href="/docs" className="pixel-btn pixel-btn-ask h-9 !px-2.5">
           Docs
+        </Link>
+        <Link href="/qa" className="pixel-btn h-9 !px-2.5" aria-label="Q&A — questions we think are worth answering">
+          Q&A
         </Link>
       </SiteHeader>
 
@@ -433,6 +437,26 @@ export default function HomeClient() {
 
         {/* 06 Providers — subtle by design: registry breadth, not a pitch */}
         <Providers />
+
+        {/* 07 Q&A — quiet by design: the questions themselves are the pitch */}
+        <section id="qa" className="space-y-5 pt-4 pb-8 scroll-mt-20">
+          <SectionHead
+            index="07"
+            title="Q&A"
+            description="Questions we think are worth answering. No chat box, no model-generated answers — a short categorized list, static since the day it shipped."
+            meta={`${QA_COUNT} questions · static`}
+          />
+          <ul className="qa-featured" aria-label="Featured questions">
+            {qaFeatured().map((q) => (
+              <li key={q.id}>
+                <Link href={`/qa#${q.id}`}>{q.question}</Link>
+              </li>
+            ))}
+          </ul>
+          <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-[var(--app-faint)] uppercase">
+            <Link href="/qa" className="transition-colors hover:text-[var(--active-accent)]">All {QA_COUNT} questions →</Link>
+          </p>
+        </section>
       </main>
 
       <SiteFooter />

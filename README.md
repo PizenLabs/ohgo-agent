@@ -20,6 +20,8 @@ npm run build    # static export (GitHub Pages base path aware)
 - `app/docs/page.tsx` — documentation route (`InfoClient`)
 - `app/changelog/page.tsx` — release history route (`ChangelogClient`)
 - `lib/docs.ts` — **canonical documentation content**: sections, tables, command blocks
+- `lib/qa.ts` — **canonical Q&A content**: categorized questions + answers (static, no backend)
+- `app/qa/page.tsx` — Q&A route (`QaClient`)
 - `lib/install.ts` — install commands copied verbatim from the upstream README
 - `lib/workspace.ts` — workspace palette and status copy
 - `lib/terminal.ts` — pure command evaluator and `$sup` answers (testable, no DOM)
@@ -29,6 +31,7 @@ npm run build    # static export (GitHub Pages base path aware)
 - `components/HomeClient.tsx` — landing page orchestrator
 - `components/InfoClient.tsx` — documentation renderer (sections, bullets, tables, code)
 - `components/ChangelogClient.tsx` — changelog renderer
+- `components/QaClient.tsx` — Q&A renderer (native `<details>` accordions, categorized)
 - `components/InstallBox.tsx` — install/quick-start command box with copy
 - `components/TerminalSimulator.tsx` — capability-policy simulator (capped buffer)
 - `components/ArchFlow.tsx` — artifact handoff explorer

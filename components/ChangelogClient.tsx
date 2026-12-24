@@ -73,6 +73,7 @@ export default function ChangelogClient() {
         nav={[
           { label: "Home", href: "/" },
           { label: "Documentation", href: "/docs" },
+          { label: "Q&A", href: "/qa" },
           { label: "Changelog", href: "/changelog", active: true },
         ]}
         motionToggle={{ on: motionOn, onToggle: toggleMotion }}
