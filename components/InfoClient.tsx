@@ -13,8 +13,8 @@ import { copyText } from "@/lib/clipboard";
 const GROUPS: { label: string; ids: string[] }[] = [
   { label: "Getting started", ids: ["overview", "install"] },
   { label: "Core concepts", ids: ["workspaces", "intelligence", "completion", "invariants"] },
-  { label: "Reference", ids: ["tools", "commands", "terminal", "configuration"] },
-  { label: "Advanced", ids: ["sessions", "models", "security", "sup"] },
+  { label: "Reference", ids: ["tools", "browser", "commands", "terminal", "configuration"] },
+  { label: "Advanced", ids: ["sessions", "models", "agenttx", "security", "sup"] },
 ];
 
 const GROUP_OF: Record<string, string> = Object.fromEntries(
@@ -26,13 +26,15 @@ const SUMMARY: Record<string, string> = {
   install: "Single-binary install, first run, and the common first failure.",
   workspaces: "ask / fuzz / build — authority enforced below the model.",
   tools: "The deliberately small default tool set, grouped by function.",
-  intelligence: "One structural snapshot across Go and twelve other languages.",
-  sessions: "SQLite sessions, durable tasks, and explicit budgets.",
-  models: "354 bundled model facts, live discovery, no silent fallback.",
-  completion: "Evidence-based verdicts and what each exit code means.",
-  terminal: "The full-screen workspace, the REPL, and keyboard behaviour.",
-  configuration: "Settings, credentials, and every path ohgo writes to.",
-  security: "Credential resolution and what containment does — and doesn't — promise.",
+  browser: "Live Chromium verification — open, act, assert, capture — inside BUILD/FUZZ authority.",
+  intelligence: "One structural snapshot across Go and ten other languages.",
+  sessions: "Fact-log SQLite sessions, durable tasks, Project Card, and explicit budgets.",
+  models: "354 bundled model facts, live discovery, explicit-unknown errors, and warned fallbacks.",
+  completion: "Evidence-based verdicts, tiered verification, and what each exit code means.",
+  terminal: "The full-screen workspace, the REPL, pointer behaviour, and keyboard chords.",
+  configuration: "Machine settings, credentials, project metadata, and every path ohgo writes to.",
+  agenttx: "Optional agent-tx shadow transactions, receipts, and host-verification rules.",
+  security: "Credential resolution, containment limits, and what external data never becomes.",
   sup: "Ephemeral, tool-free queries that never enter your history.",
   commands: "Every in-session slash command, in both interfaces.",
   invariants: "The behavioural rules the runtime enforces, stated plainly.",
@@ -259,7 +261,7 @@ export default function InfoClient() {
                 </li>
                 <li>
                   <span className="docs-step-num" aria-hidden>2</span>
-                  <div><strong>Connect a provider</strong><span><code className="docs-code-inline">ohgo doctor</code> checks credentials — no silent fallback.</span></div>
+                  <div><strong>Connect a provider</strong><span><code className="docs-code-inline">ohgo doctor</code> shows which credential source won — values never printed.</span></div>
                 </li>
                 <li>
                   <span className="docs-step-num" aria-hidden>3</span>
