@@ -35,7 +35,7 @@ export const QA_CATEGORIES: QaCategory[] = [
         question: "What is Ohgo?",
         answer: [
           "ohgo is a coding agent with a controlled runtime: a single binary that reads, edits, and runs code in your terminal with explicit authority, bounded budgets, and evidence-based completion. The model proposes; the runtime decides what a call may do, and decides from observed evidence whether a run is finished.",
-          "It runs in two interfaces over one backend — a full-screen terminal workspace and a plain line REPL — and ships with a complete provider catalog: bundled model facts plus live discovery.",
+          "It runs in two interfaces over one backend — a full-screen terminal workspace and a plain line REPL — and ships with a complete provider catalog: 354 bundled model facts across 17 providers plus live discovery. Verification can use checks, a live Chromium browser, or declared scripted interaction checks, all inside the same authority model.",
         ],
         docRef: { href: "/docs#overview", label: "Documentation · Overview" },
       },
@@ -96,7 +96,7 @@ export const QA_CATEGORIES: QaCategory[] = [
         question: "How does Ohgo work?",
         answer: [
           "Each turn is classified deterministically — read, execute, or investigate — without a model. The model then proposes tool calls, and the runtime admits or refuses each one against the active workspace's capability policy before anything runs.",
-          "Admitted calls execute with tree-wide budgets (turns, model calls, tool calls, children, background jobs, wall-clock). Results and recognised checks are recorded as evidence, and the run ends with a verdict derived from that evidence — never from the model saying it is finished.",
+          "Admitted calls execute with tree-wide budgets (turns, model calls, tool calls, children, background jobs, wall-clock). Results and recognised checks are recorded as evidence, and the run ends with a verdict derived from that evidence — never from the model saying it is finished. Requests declare invariant, bounded temporal, or adversarial/negative verification tiers, and a paused turn hands off the verified artifacts, the missing proof cause, and a minimal resume selector.",
         ],
         docRef: { href: "/docs#workspaces", label: "Documentation · Workspaces & authority" },
       },
@@ -140,10 +140,28 @@ export const QA_CATEGORIES: QaCategory[] = [
         id: "how-does-ohgo-verify-work",
         question: "How does Ohgo verify work?",
         answer: [
-          "Two ways. `check` discovers the repository's own test, static-analysis, and build commands from its manifests, runs only the requested kinds, and returns parsed outcomes as evidence. `verify` owns a service's start, readiness, checks, and cleanup lifecycle instead of making the model poll and kill it turn by turn.",
-          "Only a successful recognised check counts. A run that stops without enough evidence ends as `NEEDS_REVIEW` and stays open until evidence arrives or you explicitly accept or cancel the task — the model's stop reason never closes it.",
+          "Three complementary mechanisms. `check` discovers the repository's own test, static-analysis, and build commands from its manifests, runs only the requested kinds, and returns parsed outcomes as evidence; it falls back to static/build checks when there are no conventional test source files, and reports INCOMPLETE when passing checks sit beside NOT_RUN, UNAVAILABLE, or SKIPPED_PRECONDITION entries. `verify` owns a service's start, readiness, checks, and cleanup lifecycle; its check kinds are HTTP, command, browser, and script (where assertion: \"interaction\" gives labeled scripted interaction evidence).",
+          "`browser_live` drives a persistent Chromium page for open/observe/act/assert/capture — acting is execution authority (FUZZ/BUILD after approval, never ASK), and only a passing assert against observed state counts. At completion, changed Go, JSON, and JS/TS files also get a parser-backed source syntax check. Only a successful recognised check counts; a run that stops without enough evidence ends as `NEEDS_REVIEW` and stays open until evidence arrives or you explicitly accept or cancel the task — the model's stop reason never closes it.",
         ],
         docRef: { href: "/docs#completion", label: "Documentation · Completion & exit status" },
+      },
+      {
+        id: "can-ohgo-verify-a-web-ui",
+        question: "Can Ohgo verify a web UI?",
+        answer: [
+          "Yes. `browser_live` launches one persistent Chromium page and exposes bounded operations: open a loopback dev server by default, observe element facts, act (click, press, release, type, fill), assert an expected state transition, capture a screenshot for human review, and close. Acting requires FUZZ/BUILD authority after approval and never ASK; a dispatched click proves nothing until `assert` passes against observed state, and a passing assert is the post-change check the runtime counts.",
+          "When the live browser cannot complete an interaction inside its bounded window, a declared `verify` script check with assertion: \"interaction\" supplies labeled scripted interaction evidence (a Playwright/Node/shell command exiting non-zero on failure). A public page needs an `allowedHosts` entry, screenshots are human-review evidence rather than machine-inspected visual verdicts, and session shutdown or a dead dev server retires Chromium and removes its temporary profile.",
+        ],
+        docRef: { href: "/docs#browser", label: "Documentation · Interactive browser verification" },
+      },
+      {
+        id: "what-is-the-agent-tx-boundary",
+        question: "What is the agent-tx execution boundary?",
+        answer: [
+          "An optional adapter that routes shell commands through the external `agent-tx` CLI (`tx run --json`) and treats a transaction as one candidate workspace. It defaults off; the native shell remains a first-class path. `selection` is disabled, auto, or enabled; `mode: auto` falls back silently when `tx` is missing while `strict` fails closed; `autoApply` defaults to false.",
+          "With autoApply off, a successful BUILD command remains staged in an active transaction so you explicitly run `tx commit <id>` or `tx abort <id>` — a workspace apply, never a Git commit (ohgo never runs git commit). Reads, edits, search, check, verify, and structural tools observe the staged bytes, receipts are the source of truth, a host check cannot verify staged bytes, and a commit as a host mutation needs host verification afterward.",
+        ],
+        docRef: { href: "/docs#agenttx", label: "Documentation · Agent-TX execution boundary" },
       },
     ],
   },
@@ -175,7 +193,7 @@ export const QA_CATEGORIES: QaCategory[] = [
         question: "When does Ohgo ask for approval?",
         answer: [
           "Approvals are per tool: `allow` never asks, `deny` never runs, and anything else prompts each time. Separately, the workspace boundary is not a prompt — a call the active workspace forbids is denied below the model, and crossing `ask` is your explicit decision.",
-          "Conservative by default: closing, cancelling, or resizing a prompt never approves anything.",
+          "`--yes` auto-approves every tool call for a non-interactive run, and `--adaptive` lets eligible already-permitted workspace-scoped actions run without asking — neither changes authority. Conservative by default: closing, cancelling, or resizing a prompt never approves anything.",
         ],
         docRef: { href: "/docs#configuration", label: "Documentation · Configuration & persistence" },
       },
@@ -192,10 +210,28 @@ export const QA_CATEGORIES: QaCategory[] = [
         id: "can-ohgo-delegate-work",
         question: "Can Ohgo delegate work?",
         answer: [
-          "Yes. Work can be delegated to child agents under explicit, tree-wide budgets: `--max-children`, `--max-depth`, and the shared turn, call, and deadline limits. Delegation only narrows authority — a child never receives more than its parent's workspace allows.",
+          "Yes. Work can be delegated to child agents under explicit, tree-wide budgets: `--max-children`, `--max-depth`, and the shared turn, call, and deadline limits. The `task` tool also supports read-only `research`, `critique`, and `ideate` modes with an observation-only tool set and an optional separate `research` model role. Delegation only narrows authority — a child never receives more than its parent's workspace allows.",
           "At the depth cap a child is built without the `task` tool at all, so it cannot delegate further no matter what its prompt says.",
         ],
         docRef: { href: "/docs#sessions", label: "Documentation · Sessions, tasks & budgets" },
+      },
+      {
+        id: "what-is-the-project-card",
+        question: "What is the Project Card?",
+        answer: [
+          "A compact orientation every session opens with: project name, one-sentence purpose, primary languages, observed manifests/frameworks, existing entry points, top-level areas, and declared build/test signals, derived from bounded root metadata and tagged with per-field provenance (observed/metadata/inferred). It is explicitly marked orientation rather than proof.",
+          "It is cached under `<project>/.ohgo/cache/` with fingerprint invalidation, never creates `.ohgo/`, and its absence never blocks a task. It is derived and disposable — never authority or completion evidence.",
+        ],
+        docRef: { href: "/docs#sessions", label: "Documentation · Sessions, tasks & budgets" },
+      },
+      {
+        id: "does-ohgo-write-settings-into-my-repository",
+        question: "Does Ohgo write settings into my repository?",
+        answer: [
+          "No project-local settings file exists: `~/.ohgo/settings.json` is machine-scoped and holds model/role bindings, approvals, theme, compaction, endpoints, and optional extension blocks. A project's `.ohgo/` directory holds only project metadata — `project.yml`, `progress.json`, `task.md`, detached task archives, advisory experience, the action ledger, and derived caches — and is gitignored.",
+          "Discovery and option resolution are read-only. Explicit creation paths are the interactive stdin setup, the full-screen wizard, and `ohgo run --init`; the startup gate decides first and mutates last, so a cancelled startup creates no partial project state.",
+        ],
+        docRef: { href: "/docs#configuration", label: "Documentation · Configuration & persistence" },
       },
     ],
   },
@@ -209,7 +245,7 @@ export const QA_CATEGORIES: QaCategory[] = [
         question: "Which models can Ohgo use?",
         answer: [
           "The bundled catalog carries 354 model facts across 17 providers, plus live discovery where a provider exposes it: prices, context windows, and capabilities resolved as data, with no code branching on a model id string. Override per run with `--model provider/id`, per role in settings, or globally (`OHGO_MODEL`); the built-in default is `anthropic/claude-sonnet-4-5`.",
-          "An unknown model name is an error everywhere — a silent fallback would send your conversation to a provider you never chose.",
+          "An explicit unknown model name is an error everywhere — a silent fallback would send your conversation to a provider you never chose. The one exception: a persisted settings model that its dynamic provider no longer lists falls back at startup with a warning (same-provider verified-free alternatives first, then catalog default, then another credentialed provider), while explicit `--model`/`OHGO_MODEL` selections and static unknown names still fail loudly.",
         ],
         docRef: { href: "/docs#models", label: "Documentation · Providers & models" },
       },
@@ -218,7 +254,7 @@ export const QA_CATEGORIES: QaCategory[] = [
         question: "Can I use local models?",
         answer: [
           "Yes. Any additional OpenAI-compatible server — LM Studio, vLLM, llama.cpp, LiteLLM, OneAPI, or a hosted service without a bundled transport — is a configuration entry, not a new provider implementation.",
-          "Probing such a server reports reachability, credential acceptance, and discovered models, and writes nothing.",
+          "It is an `endpoints` entry in the global `~/.ohgo/settings.json` (no project-local settings file shadows it); `apiKeyEnv` is optional, and `contextWindow`/`maxTokens` are hand-editable when the automatic fallbacks are wrong. Probing reports reachability, credential acceptance, and discovered models, and writes nothing; models enter the catalog only when explicitly selected and saved.",
         ],
         docRef: { href: "/docs#models", label: "Documentation · Providers & models" },
       },
@@ -226,7 +262,7 @@ export const QA_CATEGORIES: QaCategory[] = [
         id: "does-ohgo-require-the-strongest-model",
         question: "Does Ohgo require the strongest model?",
         answer: [
-          "No. Authority, budgets, and verdicts are enforced by the runtime and hold for any model in the catalog; the built-in default is a mid-range Sonnet, not a frontier-max configuration. Role profiles let you bind a different model per workspace or surface (ask / fuzz / build / sup / commit).",
+          "No. Authority, budgets, and verdicts are enforced by the runtime and hold for any model in the catalog; the built-in default is a mid-range Sonnet, not a frontier-max configuration. Role profiles let you bind a different model per workspace or surface (ask / fuzz / build / sup / commit, plus research for read-only task specialists).",
           "An honest limit: the quality of the proposals still depends on the model. ohgo guarantees what a call may do and what a run may claim — it does not make a weaker model propose better work.",
         ],
         docRef: { href: "/docs#models", label: "Documentation · Providers & models" },
@@ -235,7 +271,7 @@ export const QA_CATEGORIES: QaCategory[] = [
         id: "how-does-ohgo-handle-model-failures",
         question: "How does Ohgo handle model failures?",
         answer: [
-          "Up front: `ohgo doctor` reports which credential source won, without printing the secret, and an unknown model is an error rather than a quiet substitution. Mid-run, a provider or execution failure ends the run as `FAILED` — and a budget or deadline stop is `PAUSED`, not dressed up as completion.",
+          "Up front: `ohgo doctor` reports which credential source won, without printing the secret; an explicit unknown model is an error rather than a quiet substitution, while a persisted dynamic-provider model that disappeared falls back with a warning. A provider environment failure before model work (authentication, rate limit, unreachable endpoint) is `FAILED_INFRASTRUCTURE`, which pauses a durable task so its checkpoint and evidence remain resumable. Mid-run, a provider or execution failure ends the run as `FAILED` — and a budget or deadline stop is `PAUSED`, not dressed up as completion.",
           "If evidence is insufficient the verdict is `NEEDS_REVIEW`, which stays open for you. No failure mode converts itself into a claim of success.",
         ],
         docRef: { href: "/docs#completion", label: "Documentation · Completion & exit status" },

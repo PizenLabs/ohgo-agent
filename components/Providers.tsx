@@ -23,19 +23,17 @@ const PROVIDERS: Provider[] = [
   { id: "mistral", name: "Mistral", icon: "mistral" },
   { id: "deepseek", name: "DeepSeek", icon: "deepseek" },
   { id: "aws-bedrock", name: "AWS Bedrock", icon: "amazon-bedrock" },
-  { id: "google-vertex", name: "Google Vertex AI", icon: "google-vertex" },
-  { id: "azure-openai", name: "Azure OpenAI", icon: "azure" },
+  { id: "nvidia", name: "NVIDIA NIM", icon: "nvidia" },
   { id: "groq", name: "Groq", icon: "groq" },
   { id: "cerebras", name: "Cerebras", icon: "cerebras" },
   { id: "fireworks", name: "Fireworks", icon: "fireworks-ai" },
   { id: "together", name: "Together", icon: "togetherai" },
   { id: "openrouter", name: "OpenRouter", icon: "openrouter" },
-  { id: "github-copilot", name: "GitHub Copilot", note: "Models", icon: "github-copilot" },
   { id: "opencode-go", name: "OpenCode Go", icon: "opencode-go" },
   { id: "opencode-zen", name: "OpenCode Zen", icon: "opencode-zen" },
   { id: "ollama", name: "Ollama", note: "local", icon: "ollama" },
   { id: "ollama-cloud", name: "Ollama Cloud", icon: "ollama-cloud" },
-  { id: "custom", name: "Custom", note: "OpenAI-Compatible", icon: "custom" },
+  { id: "custom", name: "Custom", note: "OpenAI-compatible endpoints", icon: "custom" },
 ];
 
 export default function Providers() {
@@ -51,7 +49,7 @@ export default function Providers() {
           </p>
         </div>
         <div className="text-xs font-mono text-[var(--app-faint)]">
-          {PROVIDERS.length} BACKENDS · BRING YOUR OWN KEY
+          17 BUNDLED PROVIDERS + CUSTOM ENDPOINTS
         </div>
       </div>
 

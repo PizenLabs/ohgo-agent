@@ -14,20 +14,20 @@ export const INSTALL_METHODS: InstallMethod[] = [
   {
     id: "script",
     label: "CURL | SH",
-    hint: "Prebuilt release · verifies sha256sums.txt · installs to $HOME/.local/bin",
+    hint: "Prebuilt release · prefers multi-language build · verifies sha256sums.txt · installs to $HOME/.local/bin",
     command:
       "curl -fsSL https://raw.githubusercontent.com/PizenLabs/ohgo/main/install.sh | sh",
   },
   {
     id: "go",
     label: "GO INSTALL",
-    hint: "Requires Go 1.27+ · static binary, CGO_ENABLED=0",
+    hint: "Requires Go 1.27+ · builds from source with your toolchain",
     command: "go install github.com/PizenLabs/ohgo/cmd/ohgo@latest",
   },
   {
     id: "source",
     label: "FROM SOURCE",
-    hint: "Clone, build the static binary, then run ./ohgo --help",
+    hint: "Clone, build; adds tree-sitter adapters when a C compiler is present",
     command:
       "git clone https://github.com/PizenLabs/ohgo.git\ncd ohgo\nmake build",
   },
@@ -35,7 +35,7 @@ export const INSTALL_METHODS: InstallMethod[] = [
     id: "docker",
     label: "DOCKER",
     hint: "Distroless static image · non-root · mounts the current directory",
-    command: 'make docker\ndocker run -it -v "$PWD:/work" ohgo:dev',
+    command: 'make docker VERSION=dev\ndocker run -it -v "$PWD:/work" ohgo:dev',
   },
 ];
 

@@ -35,7 +35,7 @@ export const WORKSPACE_DATA: Record<WorkspaceKey, WorkspaceData> = {
     colorName: "Purple (#a855f7)",
     statusTitle: "ohgo BLOB — FUZZ MODE",
     statusDesc:
-      "Executing tests, probing edge cases & hunting bugs. Mutation strictly blocked.",
+      "Executing tests, probing edge cases & hunting bugs. Mutation requires BUILD authority.",
     emotion: "ADVERSARIAL_PROBING",
     promptSymbol: "fuzz>",
     headerWs: "fuzz",

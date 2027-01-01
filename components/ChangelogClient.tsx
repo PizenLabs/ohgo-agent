@@ -5,6 +5,62 @@ import { SiteHeader, SiteFooter, SectionHead } from "./SiteChrome";
 
 const CHANGELOG = [
   {
+    version: "v0.1.13",
+    date: "2027-01-01",
+    tag: "RUNTIME",
+    items: [
+      "`verify` gains a `script` check: a deterministic Playwright/Node/shell command where `assertion: \"interaction\"` carries labeled scripted interaction evidence when the live browser cannot complete within its bounded window.",
+      "`browser_live act` adds `press` and `release` for hold-to-charge and drag controls; a release without a pending press is refused and navigation clears a pending press.",
+      "Paused turns emit a structured 3-tuple handoff — `verified_artifacts`, `missing_proof_reason`, and `minimal_resume_selector` — and a timing-flake stall enters a scoped quarantine that keeps observation and pure-probe tools while withholding side effects.",
+      "Session state becomes an append-only hash-chained `session_facts` log plus a materialized view; resume reconciles cached rows against the log and rebuilds stale or divergent rows.",
+      "Verification tiers split into invariant, bounded temporal, and adversarial/negative evidence; completion runs a parser-backed final source check on changed Go, JSON, and JS/TS files.",
+      "agent-tx staged diffs render as a `[tx-preview]` child block, `/settings` cycles the Agent-TX policy, and pending staged transactions warn before a new run detaches them; tool calls run inside a bounded argument-JSON execution envelope with idempotency keys.",
+      "Background jobs are owned by the durable task that started them; `/restore` lists verified mutation-failure snapshots; `check` reports `INCOMPLETE` when passing checks sit beside NOT_RUN, UNAVAILABLE, or SKIPPED_PRECONDITION entries.",
+    ],
+  },
+  {
+    version: "v0.1.12",
+    date: "2026-12-28",
+    tag: "RUNTIME",
+    items: [
+      "Every session opens with a bounded Project Card orientation — purpose, languages, manifests, entry points, areas, and build/test signals with per-field provenance — cached under `.ohgo/cache/` with fingerprint invalidation and never creating `.ohgo/`.",
+      "Opt-in `agentTx` integration routes bash, background jobs, and shell escapes through `agent-tx` (`tx run --json`) with schema_version 1 receipts, `mode: auto|strict`, and `autoApply: false` by default; `.agent-tx` state is excluded from discovery, recovery, targets, and scans.",
+      "`FAILED_INFRASTRUCTURE` is a distinct run classification for provider environment failures before model work; it pauses a durable task instead of failing the checkpoint.",
+      "A read or explanation request stays in the current capable workspace instead of forcing an ASK transition; plain REPL `/task` reports the durable task and `/new` detaches it.",
+      "Live browser verification evidence, browser session retirement on dead servers, check fallback to static/build without tests, and broader answer-grounding fixes land across BUILD and FUZZ workflows.",
+    ],
+  },
+  {
+    version: "v0.1.11",
+    date: "2026-12-23",
+    tag: "RUNTIME",
+    items: [
+      "`prepare_answer` advertises its claim and limitation schema bounds so a model sees the limit before its first call.",
+      "`structure` states its overview/selector contract in the tool description and schemas, and reports the repository total when a `tests` page is cut.",
+    ],
+  },
+  {
+    version: "v0.1.10",
+    date: "2026-12-23",
+    tag: "RUNTIME",
+    items: [
+      "`check` reports a missing or non-executable runner as UNAVAILABLE instead of a failing project check and preserves real non-zero exit codes.",
+      "Signed function-call metadata (Gemini `thought_signature`) round-trips through OpenAI-compatible gateways so multi-turn tool conversations remain valid.",
+      "Answer grounding ignores anaphoric references, deduplicates repeated missing-path probes, and does not treat generated build artifacts as source.",
+    ],
+  },
+  {
+    version: "v0.1.9",
+    date: "2026-12-23",
+    tag: "RUNTIME",
+    items: [
+      "Interactive live browser capability (`browser_live`) registers in every session: persistent Chromium page with `open`, `observe`, `act`, `assert`, `capture`, and `close`; acting is execution authority (FUZZ/BUILD after approval, never ASK) and a passing assert is the post-change check.",
+      "Browser interaction evidence is distinct from rendering evidence, and the TUI footer names the live session (`BROWSER ● LIVE host:port`) with `/browser` focusing the window.",
+      "A persisted dynamic-provider model removed from the live roster falls back with a notice instead of blocking startup; stale/unknown models still fail loudly.",
+      "A failed `browser_live open` retires the session, the live browser disables HTTP caching, and broad review/issue-list requests use the answer conclusion vocabulary.",
+    ],
+  },
+  {
     version: "v0.1.8",
     date: "2026-12-10",
     tag: "RUNTIME",
