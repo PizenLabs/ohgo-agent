@@ -80,7 +80,7 @@ function SupModal({ open, initialQuery, onClose }: Props) {
 
         <div className="text-xs font-mono text-[var(--app-muted)] bg-bg-dark p-3 border border-border-pixel space-y-1">
           <div><span className="text-pixel-amber">&gt; $sup</span> Transient reference query layer</div>
-          <div className="text-[11px] text-[var(--app-faint)]">Invariant I17: Does not pollute main session context, create tasks, or mutate workspace authority.</div>
+          <div className="text-[11px] text-[var(--app-faint)]">Ephemeral by design: no tools, no repository context, no agent loop; never persisted or added to history.</div>
         </div>
 
         <div ref={boxRef} className="terminal-dark h-40 overflow-y-auto p-3 border border-border-pixel font-mono text-xs space-y-2 text-gray-300">

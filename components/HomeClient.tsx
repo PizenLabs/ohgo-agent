@@ -226,7 +226,7 @@ export default function HomeClient() {
             index="00"
             title="Install"
             description="Pick a method and copy the exact command. The release script is SHA-256 verified before it installs."
-            meta="Static binary · CGO_ENABLED=0"
+            meta="Single binary · Linux/macOS amd64/arm64"
           />
 
           <InstallBox />
@@ -258,7 +258,7 @@ export default function HomeClient() {
                 <div className="text-xs font-mono text-red-400 bg-red-950/20 px-2 py-1 border border-red-900/40">NONE (Read Only)</div>
                 <div className="text-[10px] font-mono text-[var(--app-faint)] uppercase pt-1">Allowed Tools:</div>
                 <div className="flex flex-wrap gap-1">
-                  {["read", "grep", "glob", "ls", "web_fetch"].map((t) => (
+                  {["read", "grep", "glob", "ls", "retrieve", "web_fetch", "browser_live (observe)"].map((t) => (
                     <span key={t} className="text-[10px] font-mono bg-bg-dark text-[var(--app-muted)] px-1.5 py-0.5 border border-border-pixel">{t}</span>
                   ))}
                 </div>
@@ -284,6 +284,8 @@ export default function HomeClient() {
                   <span className="text-[10px] font-mono bg-bg-dark text-[var(--app-muted)] px-1.5 py-0.5 border border-border-pixel">read</span>
                   <span className="text-[10px] font-mono bg-bg-dark text-fuzz-purple px-1.5 py-0.5 border border-fuzz-purple/40">bash*</span>
                   <span className="text-[10px] font-mono bg-bg-dark text-fuzz-purple px-1.5 py-0.5 border border-fuzz-purple/40">wait</span>
+                  <span className="text-[10px] font-mono bg-bg-dark text-fuzz-purple px-1.5 py-0.5 border border-fuzz-purple/40">verify / check</span>
+                  <span className="text-[10px] font-mono bg-bg-dark text-fuzz-purple px-1.5 py-0.5 border border-fuzz-purple/40">browser_live*</span>
                   <span className="text-[10px] font-mono bg-bg-dark text-[var(--app-muted)] px-1.5 py-0.5 border border-border-pixel">grep</span>
                 </div>
               </div>
@@ -305,7 +307,7 @@ export default function HomeClient() {
                 <div className="text-xs font-mono text-pixel-green bg-green-950/20 px-2 py-1 border border-green-900/40">FULL REPOSITORY MUTATION</div>
                 <div className="text-[10px] font-mono text-[var(--app-faint)] uppercase pt-1">Allowed Tools:</div>
                 <div className="flex flex-wrap gap-1">
-                  {["write", "edit", "bash"].map((t) => (
+                  {["write", "edit", "bash", "verify", "check", "browser_live*"].map((t) => (
                     <span key={t} className="text-[10px] font-mono bg-bg-dark text-build-blue px-1.5 py-0.5 border border-build-blue/40">{t}</span>
                   ))}
                   <span className="text-[10px] font-mono bg-bg-dark text-[var(--app-muted)] px-1.5 py-0.5 border border-border-pixel">read</span>
@@ -339,7 +341,7 @@ export default function HomeClient() {
           <SectionHead
             index="03"
             title="Architecture & artifact handoffs"
-            description="Cross-workspace workflows communicate using structured artifacts — never conversation inheritance."
+            description="Cross-workspace workflows communicate using structured artifacts — plan, finding, change, verification — never implicit write authority."
             meta="Audit → change → verify"
           />
           <ArchFlow />
@@ -397,15 +399,15 @@ export default function HomeClient() {
                   <span>ACTIVE</span><span>INTENT</span><span>RESULT</span>
                 </div>
                 {[
-                  ["ASK", "READ", "ASK"],
-                  ["ASK", "EXECUTE", "CONFIRM → BUILD"],
+                  ["ASK", "READ", "ASK stays"],
+                  ["ASK", "EXECUTE / MUTATE", "CONFIRM → BUILD"],
                   ["ASK", "INVESTIGATE", "CONFIRM → FUZZ"],
                   ["BUILD", "READ", "READ semantics, BUILD stays"],
-                  ["BUILD", "EXECUTE", "BUILD"],
-                  ["BUILD", "INVESTIGATE", "AUTO → FUZZ"],
-                  ["FUZZ", "READ", "READ semantics, FUZZ stays"],
-                  ["FUZZ", "INVESTIGATE", "FUZZ"],
-                  ["FUZZ", "EXECUTE", "MUTATION DENIED"],
+                  ["BUILD", "EXECUTE / MUTATE", "BUILD stays"],
+                  ["BUILD", "INVESTIGATE (strong)", "AUTO → FUZZ"],
+                  ["FUZZ", "READ / EXECUTE", "FUZZ stays"],
+                  ["FUZZ", "INVESTIGATE", "FUZZ stays"],
+                  ["FUZZ", "MUTATE", "AUTO → BUILD if granted; else CONFIRM"],
                 ].map(([a, i, r]) => (
                   <div key={`${a}-${i}`} className="grid grid-cols-3 gap-2">
                     <span className="text-ask-teal">{a}</span>

@@ -3,6 +3,7 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { WORKSPACE_DATA, type WorkspaceKey } from "@/lib/workspace";
 import { evaluateCommand, type TerminalLine } from "@/lib/terminal";
+import { RUNTIME_VERSION } from "@/lib/docs";
 
 /* RAM bound: terminal buffer capped; original grew unbounded via
    appendChild (DOM nodes + innerHTML strings never freed). */
@@ -37,8 +38,8 @@ interface Props {
 function TerminalSimulator({ workspace, onSupQuery, externalLog = null }: Props) {
   const data = WORKSPACE_DATA[workspace];
   const [lines, setLines] = useState<TerminalLine[]>([
-    { id: 1, html: "ohgo Agent Runtime v1.0.0 [Target: Go Codebase]<br/>Authority pipeline: Workspace → Capability Policy → Tool Admission → Execution", tone: "gray" },
-    { id: 2, html: "[ASK WORKSPACE LOADED] Read-only capabilities active. Model: provider/fast-model", tone: "teal" },
+    { id: 1, html: `ohgo Agent Runtime v${RUNTIME_VERSION} [Target: Go Codebase]<br/>Authority pipeline: Workspace → Capability Policy → Tool Admission → Execution`, tone: "gray" },
+    { id: 2, html: "[ASK WORKSPACE LOADED] Read-only capabilities active. Model: anthropic/claude-sonnet-4-5", tone: "teal" },
     { id: 3, html: 'Type <span class="text-pixel-amber">help</span>, select sample prompts below, or test write mutations.', tone: "gray" },
   ]);
   const idRef = useRef(4);
